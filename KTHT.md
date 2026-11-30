@@ -23,6 +23,14 @@ Sơ đồ thể hiện toàn bộ các tầng công nghệ (Tech Stack) và lu�
 
 ![Sơ Đồ Kiến Trúc Hệ Thống Phòng Khám 2026](system_architecture.jpg)
 
+### Diễn Giải Kiến Trúc Hệ Thống (Mẫu Báo Cáo Đồ Án — Mục 1.4 Kiến trúc hệ thống):
+
+Hệ thống của em được xây dựng theo mô hình Client-Server với 3 tầng chính gồm Frontend, Backend và Database, phục vụ các nhóm người dùng (Bệnh nhân, Bác sĩ và Quản trị viên). Tầng Frontend được phát triển bằng **Next.js 14** kết hợp với thư viện **React** và ngôn ngữ **TypeScript** để xây dựng các thành phần giao diện, quản lý trạng thái ứng dụng, đồng thời sử dụng **Tailwind CSS** để thiết kế giao diện người dùng trực quan, tương thích trên nhiều thiết bị.
+
+Tầng Backend được xây dựng bằng **Next.js 14 API Routes** chạy trên môi trường **Node.js** và **TypeScript**, chịu trách nhiệm tiếp nhận các yêu cầu từ người dùng, kiểm tra phân quyền, xử lý các nghiệp vụ của phòng khám và cung cấp dữ liệu cho phía giao diện. Frontend và Backend giao tiếp hai chiều với nhau thông qua các **REST API** sử dụng giao thức **HTTP** dưới định dạng dữ liệu **JSON**.
+
+Ở tầng dữ liệu, hệ thống sử dụng **Prisma ORM** đóng vai trò trung gian giữa Backend và cơ sở dữ liệu **SQLite** (`dev.db`), hỗ trợ thực hiện các thao tác truy vấn an toàn, quản lý dữ liệu và ánh xạ các bảng quan hệ thành các đối tượng trong ứng dụng, kết hợp cùng công cụ **DB Browser for SQLite** và **Prisma Studio** để quản trị trực quan. Kiến trúc phân tầng rõ ràng này giúp hệ thống vận hành ổn định, dễ dàng mở rộng, bảo trì và nâng cao hiệu quả phát triển.
+
 ### Mô Hình Khối Rút Gọn (Block Diagram):
 ```
     ┌───────────────────────────┐
