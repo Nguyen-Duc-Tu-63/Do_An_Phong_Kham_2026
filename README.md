@@ -4,6 +4,44 @@ Hệ thống quản lý phòng khám hiện đại, tối ưu cho việc đặt 
 
 ---
 
+## 📖 Cơ Sở Lý Thuyết & Tổng Quan Công Nghệ Sử Dụng (Mẫu Báo Cáo Đồ Án)
+
+### 1.3 Công nghệ sử dụng
+
+#### *1.3.1 Tổng quan về ReactJS và Framework Next.js*
+* **ReactJS:** là một thư viện JavaScript mã nguồn mở được phát triển bởi Facebook (nay là Meta) vào năm 2013. ReactJS được sử dụng để xây dựng giao diện người dùng theo mô hình hướng thành phần (Component-based). Thư viện này giúp phát triển các ứng dụng web hiện đại, tăng khả năng tái sử dụng mã nguồn và tối ưu hiệu suất hiển thị thông qua cơ chế DOM ảo (Virtual DOM). [1]
+* **Next.js:** là một framework phát triển web toàn diện (Full-stack) được xây dựng trên nền tảng ReactJS bởi Vercel. Next.js hỗ trợ mạnh mẽ các cơ chế kết xuất phía máy chủ (Server-Side Rendering), định tuyến tự động theo cấu trúc thư mục (App Router) và tích hợp sẵn tầng xử lý API, giúp tối ưu hóa tốc độ tải trang cũng như hiệu năng tổng thể của ứng dụng. [2]
+
+#### *1.3.2 Tổng quan về ngôn ngữ TypeScript*
+* **TypeScript:** là ngôn ngữ lập trình mã nguồn mở được phát triển bởi Microsoft, đóng vai trò là phiên bản mở rộng của JavaScript với hệ thống kiểu dữ liệu tĩnh (Static Typing). TypeScript giúp lập trình viên kiểm soát chặt chẽ cấu trúc dữ liệu, phát hiện sớm các lỗi cú pháp ngay trong quá trình biên dịch (Compile-time) và nâng cao khả năng bảo trì cho các hệ thống phần mềm lớn. [3]
+
+#### *1.3.3 Tổng quan về Tailwind CSS*
+* **Tailwind CSS:** là framework CSS theo hướng tiện ích (utility-first), cung cấp sẵn hệ thống các lớp CSS nguyên tử để xây dựng giao diện trực tiếp ngay trên mã nguồn. Tailwind CSS giúp rút ngắn thời gian viết mã định dạng truyền thống, đảm bảo tính đồng bộ trong thiết kế và hỗ trợ giao diện đáp ứng (Responsive Design) linh hoạt trên nhiều kích thước màn hình thiết bị. [4]
+
+#### *1.3.4 Tổng quan về NodeJS và RESTful API trong Next.js*
+* **NodeJS:** là môi trường thực thi mã nguồn JavaScript phía máy chủ (Server-side) được xây dựng trên nhân V8 JavaScript Engine của Google. NodeJS hoạt động theo cơ chế hướng sự kiện và xử lý bất đồng bộ không chặn (Non-blocking I/O), giúp hệ thống đạt hiệu suất cao và xử lý hiệu quả nhiều yêu cầu truy cập đồng thời. [5]
+* **Next.js API Routes:** là giải pháp xây dựng dịch vụ phía máy chủ được tích hợp trực tiếp bên trong framework Next.js trên nền tảng NodeJS. Cơ chế này hỗ trợ đầy đủ các phương thức giao tiếp chuẩn HTTP (`GET`, `POST`, `PUT`, `PATCH`, `DELETE`) và trao đổi dữ liệu định dạng JSON, cho phép xây dựng hệ thống RESTful API gọn nhẹ, bảo mật mà không cần tách rời máy chủ riêng biệt.
+
+#### *1.3.5 Hệ quản trị cơ sở dữ liệu SQLite và Prisma ORM*
+* **SQLite:** là hệ quản trị cơ sở dữ liệu quan hệ nhỏ gọn, hoạt động theo mô hình nhúng trực tiếp (Serverless Embedded Database) và lưu trữ toàn bộ dữ liệu trong một tệp tin duy nhất trên đĩa cứng. SQLite hỗ trợ chuẩn ngôn ngữ truy vấn SQL, tuân thủ các thuộc tính toàn vẹn giao dịch (ACID), có tốc độ đọc ghi cao và thuận tiện trong việc triển khai hệ thống. [6]
+* **Prisma ORM:** là công cụ ánh xạ quan hệ đối tượng (Object-Relational Mapping) thế hệ mới dành cho môi trường NodeJS và TypeScript. Prisma cung cấp lược đồ khai báo dữ liệu trực quan, hỗ trợ tự động hóa quá trình đồng bộ bảng và giúp lập trình viên tương tác với cơ sở dữ liệu thông qua các phương thức an toàn kiểu dữ liệu, đồng thời ngăn chặn hiệu quả nguy cơ tấn công SQL Injection. [7]
+
+#### *1.3.6 Các thư viện hỗ trợ kiểm định dữ liệu, trực quan hóa và bảo mật*
+* **React Hook Form và Zod:** là bộ đôi thư viện hỗ trợ quản lý trạng thái biểu mẫu và kiểm định tính hợp lệ của dữ liệu (Schema Validation). Sự kết hợp này giúp chuẩn hóa dữ liệu đầu vào ở cả phía trình duyệt lẫn máy chủ, đồng thời giảm thiểu số lần kết xuất lại giao diện không cần thiết.
+* **Recharts:** là thư viện vẽ biểu đồ được xây dựng trên nền tảng React và SVG. Recharts cung cấp các thành phần biểu đồ trực quan, linh hoạt, hỗ trợ tổng hợp và biểu diễn dữ liệu thống kê một cách sinh động, dễ theo dõi.
+* **BcryptJS:** là thư viện mã hóa mật khẩu sử dụng thuật toán băm một chiều kết hợp chuỗi ngẫu nhiên (Salt Hashing). BcryptJS giúp bảo vệ an toàn thông tin xác thực của người dùng trước các nguy cơ rò rỉ dữ liệu.
+
+#### *Danh mục tài liệu tham khảo (References)*
+* `[1]` Meta Platforms, Inc., *React Documentation*, https://react.dev/
+* `[2]` Vercel Inc., *Next.js App Router Documentation*, https://nextjs.org/docs
+* `[3]` Microsoft Corporation, *TypeScript Documentation*, https://www.typescriptlang.org/docs/
+* `[4]` Tailwind Labs Inc., *Tailwind CSS Documentation*, https://tailwindcss.com/docs
+* `[5]` OpenJS Foundation, *Node.js Documentation*, https://nodejs.org/docs/
+* `[6]` SQLite Consortium, *About SQLite*, https://www.sqlite.org/about.html
+* `[7]` Prisma Data, Inc., *Prisma ORM Documentation*, https://www.prisma.io/docs
+
+---
+
 ## 🚀 Các Công Nghệ Được Áp Dụng (Chi Tiết & Đầy Đủ)
 
 ### 1. Nền Tảng Cốt Lõi & Ngôn Ngữ Lập Trình (Core Framework & Language)
