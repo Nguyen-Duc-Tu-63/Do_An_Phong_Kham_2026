@@ -36,6 +36,7 @@ import {
 } from 'lucide-react';
 import { toast } from 'sonner';
 import { formatDate, getStatusBadgeStyle, getStatusLabel } from '@/lib/utils';
+import { getDoctorPortrait } from '@/lib/specialty-visuals';
 
 const AVATAR_PRESETS = [
   'https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=250&q=80',
@@ -657,10 +658,11 @@ function PatientDashboardContent() {
                       rec.doctor?.specialty?.name ||
                       rec.appointment?.specialty?.name ||
                       'Khoa Khám Bệnh';
-                    const doctorAvatar =
-                      rec.doctor?.user?.avatarUrl ||
-                      rec.appointment?.doctor?.user?.avatarUrl ||
-                      '/images/default-avatar.svg';
+                    const doctorAvatar = getDoctorPortrait(
+                      rec.doctor?.user?.avatarUrl || rec.appointment?.doctor?.user?.avatarUrl,
+                      doctorName,
+                      rec.doctorId
+                    );
 
                     return (
                       <div
@@ -688,11 +690,13 @@ function PatientDashboardContent() {
 
                         {/* Doctor Info Box */}
                         <div className="flex items-center gap-4 p-4 bg-slate-50 border border-slate-200 rounded-2xl">
-                          <img
-                            src={doctorAvatar}
-                            alt={doctorName}
-                            className="w-12 h-12 sm:w-14 sm:h-14 rounded-2xl object-cover border-2 border-emerald-400 shrink-0 shadow-xs"
-                          />
+                          <div className="w-12 h-12 sm:w-14 sm:h-14 rounded-2xl bg-gradient-to-b from-sky-100 to-white border-2 border-emerald-400 shrink-0 shadow-xs overflow-hidden flex items-end justify-center">
+                            <img
+                              src={doctorAvatar}
+                              alt={doctorName}
+                              className="w-full h-full object-contain object-bottom pt-1"
+                            />
+                          </div>
                           <div className="min-w-0 flex-1">
                             <div className="flex flex-wrap items-center gap-2">
                               <span className="text-xs font-bold text-emerald-700 bg-white border border-emerald-200 px-2.5 py-0.5 rounded-md">

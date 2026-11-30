@@ -27,6 +27,7 @@ import {
 } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { formatCurrency } from '@/lib/utils';
+import { getSpecialtyVisual, getDoctorPortrait } from '@/lib/specialty-visuals';
 
 interface DoctorSuggestion {
   id: string;
@@ -162,24 +163,9 @@ export function AIChatBot() {
     setInputValue('');
   };
 
-  const getSpecialtyIcon = (iconName?: string | null) => {
-    switch (iconName) {
-      case 'HeartPulse':
-        return <HeartPulse className="w-5 h-5 text-emerald-600" />;
-      case 'Baby':
-        return <Baby className="w-5 h-5 text-emerald-600" />;
-      case 'Headphones':
-        return <Headphones className="w-5 h-5 text-emerald-600" />;
-      case 'Eye':
-        return <Eye className="w-5 h-5 text-emerald-600" />;
-      case 'Smile':
-        return <Smile className="w-5 h-5 text-emerald-600" />;
-      case 'Bone':
-      case 'Activity':
-        return <Activity className="w-5 h-5 text-emerald-600" />;
-      default:
-        return <Stethoscope className="w-5 h-5 text-emerald-600" />;
-    }
+  const getSpecialtyIcon = (iconName?: string | null, specName?: string | null) => {
+    const visual = getSpecialtyVisual(specName, iconName);
+    return <span className={visual.iconTextClass}>{visual.renderIcon('w-5 h-5')}</span>;
   };
 
   // Helper to format bot markdown-like text (bold, list items)
@@ -397,8 +383,8 @@ export function AIChatBot() {
                         </div>
 
                         <div className="flex items-start gap-3">
-                          <div className="w-10 h-10 rounded-xl bg-emerald-100 flex items-center justify-center shrink-0 border border-emerald-200">
-                            {getSpecialtyIcon(msg.suggestedSpecialty.iconUrl)}
+                          <div className="w-10 h-10 rounded-xl bg-white flex items-center justify-center shrink-0 border border-emerald-200 shadow-2xs">
+                            {getSpecialtyIcon(msg.suggestedSpecialty.iconUrl, msg.suggestedSpecialty.name)}
                           </div>
                           <div>
                             <h4 className="font-extrabold text-slate-900 text-sm">
@@ -441,9 +427,9 @@ export function AIChatBot() {
                             >
                               <div className="flex items-center gap-2">
                                 <img
-                                  src={doc.avatarUrl || '/images/default-avatar.svg'}
+                                  src={getDoctorPortrait(doc.avatarUrl, doc.name, doc.id)}
                                   alt={doc.name}
-                                  className="w-7 h-7 rounded-full object-cover border border-emerald-200"
+                                  className="w-9 h-9 rounded-full object-contain object-bottom bg-sky-50 border border-emerald-200 pt-0.5 shrink-0"
                                 />
                                 <div>
                                   <p className="text-xs font-bold text-slate-900 group-hover:text-emerald-700 transition-colors">

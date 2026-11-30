@@ -11,21 +11,14 @@ import {
   Stethoscope,
   Award,
   ArrowRight,
-  HeartPulse,
-  Baby,
   Sparkles,
-  CheckCircle2,
   PhoneCall,
   FileText,
-  Clock,
   Layers,
-  Phone,
-  Headphones,
-  Eye,
-  Smile,
-  Activity,
+  Users,
 } from 'lucide-react';
 import { formatCurrency } from '@/lib/utils';
+import { getSpecialtyVisual, getDoctorPortrait } from '@/lib/specialty-visuals';
 import { AIChatBot } from '@/components/chat/AIChatBot';
 
 export default function HomePage() {
@@ -60,28 +53,6 @@ export default function HomePage() {
     }
     loadData();
   }, []);
-
-  const getIcon = (iconName?: string | null) => {
-    switch (iconName) {
-      case 'HeartPulse':
-        return <HeartPulse className="w-8 h-8 text-[#4fc3a1]" />;
-      case 'Baby':
-        return <Baby className="w-8 h-8 text-[#4fc3a1]" />;
-      case 'Sparkles':
-        return <Sparkles className="w-8 h-8 text-[#4fc3a1]" />;
-      case 'Headphones':
-        return <Headphones className="w-8 h-8 text-[#4fc3a1]" />;
-      case 'Eye':
-        return <Eye className="w-8 h-8 text-[#4fc3a1]" />;
-      case 'Smile':
-        return <Smile className="w-8 h-8 text-[#4fc3a1]" />;
-      case 'Bone':
-      case 'Activity':
-        return <Activity className="w-8 h-8 text-[#4fc3a1]" />;
-      default:
-        return <Stethoscope className="w-8 h-8 text-[#4fc3a1]" />;
-    }
-  };
 
   return (
     <div className="space-y-16 pb-20">
@@ -188,7 +159,7 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* SPECIALTIES GRID - DISTINCT MINT & EMERALD COLOR THEME */}
+      {/* SPECIALTIES GRID - VISUAL ILLUSTRATED MEDICAL CARDS */}
       <section id="specialties" className="bg-gradient-to-b from-[#e6f7f2] via-[#f0fdf9] to-white py-16 border-y-2 border-emerald-200/80 scroll-mt-20">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="flex flex-col sm:flex-row sm:items-end justify-between mb-10 gap-4">
@@ -199,45 +170,91 @@ export default function HomePage() {
               <h2 className="text-2xl sm:text-3xl font-extrabold text-slate-900">
                 Chuyên Khoa Y Tế Nổi Bật
               </h2>
+              <p className="text-xs sm:text-sm text-slate-600 mt-1">
+                Hệ thống đa chuyên khoa toàn diện với đội ngũ bác sĩ đầu ngành và trang thiết bị chẩn đoán hiện đại.
+              </p>
             </div>
             <Link href="/book">
-              <Button variant="outline" size="sm" className="bg-white hover:bg-emerald-50 border-emerald-300 font-bold text-emerald-800">
-                Xem Tất Cả Chuyên Khoa
+              <Button variant="outline" size="sm" className="bg-white hover:bg-emerald-50 border-emerald-300 font-bold text-emerald-800 shadow-2xs">
+                Đặt Lịch Theo Chuyên Khoa ({specialties.length} Khoa)
               </Button>
             </Link>
           </div>
 
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
             {loading
-              ? Array.from({ length: 4 }).map((_, i) => (
-                  <Card key={i} className="h-52 animate-pulse bg-emerald-100/50" />
+              ? Array.from({ length: 8 }).map((_, i) => (
+                  <Card key={i} className="h-80 animate-pulse bg-emerald-100/50 rounded-3xl" />
                 ))
-              : specialties.map((spec) => (
-                  <div
-                    key={spec.id}
-                    className="flex flex-col justify-between group cursor-pointer bg-white/95 rounded-2xl p-6 border-2 border-emerald-200 shadow-sm hover:border-emerald-500 hover:shadow-xl hover:shadow-emerald-600/15 hover:-translate-y-1 transition-all duration-200"
-                  >
-                    <div className="space-y-4">
-                      <div className="w-14 h-14 rounded-2xl bg-gradient-to-br from-emerald-100 to-teal-100 text-emerald-700 flex items-center justify-center group-hover:from-[#10b981] group-hover:to-teal-600 group-hover:text-white transition-all shadow-xs">
-                        {getIcon(spec.iconUrl)}
-                      </div>
-                      <div>
-                        <h3 className="text-base font-bold text-slate-800 group-hover:text-emerald-700 transition-colors">
-                          {spec.name}
-                        </h3>
-                        <p className="text-xs text-slate-600 mt-2 leading-relaxed line-clamp-3">
-                          {spec.description}
-                        </p>
-                      </div>
-                    </div>
+              : specialties.map((spec) => {
+                  const visual = getSpecialtyVisual(spec.name, spec.iconUrl);
+                  const doctorCount = spec._count?.doctors;
 
-                    <Link href={`/book?specialtyId=${spec.id}`} className="mt-6">
-                      <span className="inline-flex items-center text-xs font-bold text-emerald-700 bg-emerald-50 group-hover:bg-emerald-600 group-hover:text-white px-3 py-1.5 rounded-xl transition-all">
-                        Đặt lịch khoa này <ArrowRight className="w-3.5 h-3.5 ml-1" />
-                      </span>
+                  return (
+                    <Link
+                      key={spec.id}
+                      href={`/book?specialtyId=${spec.id}`}
+                      className="group flex flex-col justify-between bg-white rounded-3xl border-2 border-emerald-100/90 shadow-md shadow-slate-200/60 hover:border-emerald-500 hover:shadow-2xl hover:shadow-emerald-900/15 hover:-translate-y-1.5 transition-all duration-300 overflow-hidden"
+                    >
+                      <div>
+                        {/* Illustration Image Header */}
+                        <div className="relative h-44 w-full bg-slate-100 overflow-hidden">
+                          <img
+                            src={visual.imageUrl}
+                            alt={spec.name}
+                            loading="lazy"
+                            className="w-full h-full object-cover object-center group-hover:scale-110 transition-transform duration-500"
+                          />
+                          {/* Soft Dark Gradient Overlay for Contrast */}
+                          <div className="absolute inset-0 bg-gradient-to-t from-slate-950/70 via-slate-900/20 to-transparent" />
+
+                          {/* Top Badges Row */}
+                          <div className="absolute top-3 left-3 right-3 flex items-center justify-between gap-2">
+                            <span
+                              className={`text-[10px] font-bold px-2.5 py-1 rounded-full backdrop-blur-md shadow-sm truncate ${visual.tagBadgeClass}`}
+                            >
+                              {visual.tag}
+                            </span>
+
+                            {typeof doctorCount === 'number' && doctorCount > 0 && (
+                              <span className="inline-flex items-center gap-1 text-[10px] font-bold px-2.5 py-1 rounded-full bg-white/95 text-slate-800 shadow-sm shrink-0">
+                                <Users className="w-3 h-3 text-emerald-600" />
+                                {doctorCount} Bác sĩ
+                              </span>
+                            )}
+                          </div>
+
+                          {/* Floating Specialty Icon Badge */}
+                          <div className="absolute bottom-3 left-4 flex items-center gap-2.5">
+                            <div
+                              className={`w-12 h-12 rounded-2xl border-2 flex items-center justify-center shadow-lg backdrop-blur-xs transition-all duration-300 bg-white ${visual.iconBgClass} ${visual.iconTextClass} ${visual.iconHoverBgClass} group-hover:text-white group-hover:scale-105`}
+                            >
+                              {visual.renderIcon('w-6 h-6')}
+                            </div>
+                          </div>
+                        </div>
+
+                        {/* Specialty Text Content */}
+                        <div className="p-5 pb-3 space-y-2">
+                          <h3 className="text-base sm:text-lg font-extrabold text-slate-900 group-hover:text-emerald-700 transition-colors leading-snug">
+                            {spec.name}
+                          </h3>
+                          <p className="text-xs sm:text-[13px] text-slate-600 leading-relaxed line-clamp-3">
+                            {spec.description}
+                          </p>
+                        </div>
+                      </div>
+
+                      {/* Card Footer CTA */}
+                      <div className="px-5 pb-5 pt-2">
+                        <div className="w-full flex items-center justify-between text-xs font-bold text-emerald-800 bg-emerald-50/90 border border-emerald-200/80 group-hover:bg-[#10b981] group-hover:border-[#10b981] group-hover:text-white px-4 py-2.5 rounded-xl transition-all duration-200 shadow-2xs">
+                          <span>Đặt lịch khám khoa này</span>
+                          <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
+                        </div>
+                      </div>
                     </Link>
-                  </div>
-                ))}
+                  );
+                })}
           </div>
         </div>
       </section>
@@ -265,48 +282,78 @@ export default function HomePage() {
           </div>
 
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
-            {featuredDoctors.map((doc) => (
-              <div
-                key={doc.id}
-                className="bg-white rounded-2xl border-2 border-sky-200/90 shadow-md hover:border-sky-500 hover:shadow-2xl hover:shadow-sky-900/10 hover:-translate-y-1 transition-all duration-200 overflow-hidden flex flex-col justify-between"
-              >
-                <div>
-                  <div className="relative h-48 w-full bg-slate-200 overflow-hidden">
-                    <img
-                      src={
-                        doc.user.avatarUrl ||
-                        '/images/default-avatar.svg'
-                      }
-                      alt={doc.user.fullName}
-                      className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
-                    />
-                    <div className="absolute top-3 right-3 bg-sky-800 text-white font-bold px-3 py-1 rounded-full text-[11px] shadow-md">
-                      {formatCurrency(doc.consultationFee)}
+            {featuredDoctors.map((doc) => {
+              const specVisual = getSpecialtyVisual(doc.specialty?.name, doc.specialty?.iconUrl);
+              const portraitSrc = getDoctorPortrait(doc.user.avatarUrl, doc.user.fullName, doc.id);
+
+              return (
+                <div
+                  key={doc.id}
+                  className="group bg-white rounded-3xl border-2 border-sky-200/80 shadow-md shadow-slate-200/60 hover:border-sky-500 hover:shadow-2xl hover:shadow-sky-900/15 hover:-translate-y-1.5 transition-all duration-300 overflow-hidden flex flex-col justify-between"
+                >
+                  <div>
+                    {/* Studio Portrait Header */}
+                    <div className="relative h-60 w-full bg-gradient-to-b from-sky-100/95 via-teal-50/55 to-slate-50 overflow-hidden border-b border-sky-100">
+                      {/* Soft Studio Halo Backdrop */}
+                      <div className="absolute top-7 left-1/2 -translate-x-1/2 w-44 h-44 rounded-full bg-white/85 blur-md pointer-events-none" />
+                      <div className="absolute top-9 left-1/2 -translate-x-1/2 w-40 h-40 rounded-full border border-sky-200/70 pointer-events-none" />
+
+                      <img
+                        src={portraitSrc}
+                        alt={doc.user.fullName}
+                        loading="lazy"
+                        className="relative z-10 w-full h-full object-contain object-bottom pt-3 px-2 group-hover:scale-105 transition-transform duration-300 drop-shadow-sm"
+                      />
+
+                      {/* Top Badges: Experience & Consultation Fee */}
+                      <div className="absolute top-3 left-3 right-3 z-20 flex items-center justify-between gap-2">
+                        <span className="inline-flex items-center gap-1 bg-white/95 backdrop-blur-xs text-slate-800 font-bold px-2.5 py-1 rounded-full text-[11px] shadow-sm border border-sky-100">
+                          <Award className="w-3.5 h-3.5 text-amber-500 shrink-0" />
+                          {doc.experienceYears} năm KN
+                        </span>
+
+                        <span className="bg-sky-800/95 backdrop-blur-xs text-white font-bold px-3 py-1 rounded-full text-[11px] shadow-md">
+                          {formatCurrency(doc.consultationFee)}
+                        </span>
+                      </div>
+                    </div>
+
+                    {/* Doctor Info Content */}
+                    <div className="p-5 pb-3 space-y-2">
+                      <div
+                        className={`inline-flex items-center gap-1.5 font-bold text-[11px] px-2.5 py-1 rounded-lg border ${specVisual.iconBgClass} ${specVisual.iconTextClass}`}
+                      >
+                        {specVisual.renderIcon('w-3.5 h-3.5')}
+                        <span>{doc.specialty?.name}</span>
+                      </div>
+
+                      <h3 className="text-base sm:text-[17px] font-extrabold text-slate-900 group-hover:text-sky-800 transition-colors leading-snug pt-0.5">
+                        {doc.user.fullName}
+                      </h3>
+                      <p className="text-xs text-sky-700 font-bold">{doc.degree}</p>
+                      <p className="text-xs text-slate-600 line-clamp-2 leading-relaxed">{doc.bio}</p>
                     </div>
                   </div>
 
-                  <div className="p-5 space-y-2.5">
-                    <div className="inline-block bg-sky-100 text-sky-800 font-bold text-[11px] px-2.5 py-0.5 rounded-lg border border-sky-300/80">
-                      {doc.specialty?.name}
-                    </div>
-                    <h3 className="text-base font-extrabold text-slate-900">{doc.user.fullName}</h3>
-                    <p className="text-xs text-sky-700 font-semibold">{doc.degree}</p>
-                    <p className="text-xs text-slate-600 line-clamp-2 leading-relaxed">{doc.bio}</p>
-                  </div>
-                </div>
+                  {/* Card Footer Action */}
+                  <div className="px-5 pb-5 pt-3 border-t border-slate-100 mt-2 flex items-center justify-between gap-2">
+                    <span className="inline-flex items-center gap-1.5 text-[11px] text-emerald-700 font-bold">
+                      <span className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse" />
+                      Nhận lịch khám
+                    </span>
 
-                <div className="p-5 pt-0 border-t border-slate-100 mt-4 flex items-center justify-between">
-                  <div className="text-[11px] text-slate-600 font-bold flex items-center gap-1">
-                    <Award className="w-4 h-4 text-amber-500" /> {doc.experienceYears} năm KN
+                    <Link href={`/book?doctorId=${doc.id}&specialtyId=${doc.specialtyId}`}>
+                      <Button
+                        size="sm"
+                        className="bg-sky-700 hover:bg-sky-800 text-white font-bold shadow-sm rounded-xl px-4"
+                      >
+                        Đặt Khám <ArrowRight className="w-3.5 h-3.5 ml-1" />
+                      </Button>
+                    </Link>
                   </div>
-                  <Link href={`/book?doctorId=${doc.id}&specialtyId=${doc.specialtyId}`}>
-                    <Button size="sm" className="bg-sky-700 hover:bg-sky-800 text-white font-bold shadow-sm">
-                      Đặt Khám
-                    </Button>
-                  </Link>
                 </div>
-              </div>
-            ))}
+              );
+            })}
           </div>
         </div>
       </section>

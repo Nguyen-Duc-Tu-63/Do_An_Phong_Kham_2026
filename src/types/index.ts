@@ -21,6 +21,10 @@ export interface Specialty {
   name: string;
   description: string;
   iconUrl?: string | null;
+  _count?: {
+    doctors: number;
+    appointments: number;
+  };
 }
 
 export interface DoctorSchedule {

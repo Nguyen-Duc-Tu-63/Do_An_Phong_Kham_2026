@@ -45,6 +45,7 @@ import {
 } from 'lucide-react';
 import { toast } from 'sonner';
 import { formatDate, formatCurrency, getStatusBadgeStyle, getStatusLabel } from '@/lib/utils';
+import { getSpecialtyVisual, getDoctorPortrait } from '@/lib/specialty-visuals';
 import {
   ResponsiveContainer,
   BarChart,
@@ -65,36 +66,23 @@ import {
 
 const SPECIALTY_ICON_OPTIONS = [
   { value: 'HeartPulse', label: '❤️ Tim Mạch / Tuần Hoàn' },
+  { value: 'Brain', label: '🧠 Thần Kinh Học / Não Bộ' },
+  { value: 'Bone', label: '🦴 Cơ Xương Khớp / Cột Sống' },
+  { value: 'Stomach', label: '🔬 Tiêu Hóa / Gan Mật' },
   { value: 'Baby', label: '👶 Nhi Khoa / Trẻ Em' },
-  { value: 'Sparkles', label: '✨ Da Liễu / Thẩm Mỹ' },
-  { value: 'Stethoscope', label: '🩺 Nội Tổng Quát / Đa Khoa' },
-  { value: 'Headphones', label: '👂 Tai Mũi Họng' },
+  { value: 'HeartHandshake', label: '🤰 Sản Phụ Khoa / Mẫu Nhi' },
+  { value: 'Tooth', label: '🦷 Răng Hàm Mặt / Nha Khoa' },
+  { value: 'Ear', label: '👂 Tai Mũi Họng' },
   { value: 'Eye', label: '👁️ Mắt / Nhãn Khoa' },
-  { value: 'Smile', label: '🦷 Răng Hàm Mặt' },
-  { value: 'Activity', label: '🦴 Cơ Xương Khớp' },
+  { value: 'Sparkles', label: '✨ Da Liễu / Thẩm Mỹ Da' },
+  { value: 'Stethoscope', label: '🩺 Nội Tổng Quát / Đa Khoa' },
+  { value: 'Microscope', label: '🧪 Xét Nghiệm / Cận Lâm Sàng' },
   { value: 'Layers', label: '🏥 Chuyên Khoa Khác' },
 ];
 
-function getSpecialtyIcon(iconName?: string | null) {
-  switch (iconName) {
-    case 'HeartPulse':
-      return <HeartPulse className="w-6 h-6 text-[#4fc3a1]" />;
-    case 'Baby':
-      return <Baby className="w-6 h-6 text-[#4fc3a1]" />;
-    case 'Sparkles':
-      return <Sparkles className="w-6 h-6 text-[#4fc3a1]" />;
-    case 'Headphones':
-      return <Headphones className="w-6 h-6 text-[#4fc3a1]" />;
-    case 'Eye':
-      return <Eye className="w-6 h-6 text-[#4fc3a1]" />;
-    case 'Smile':
-      return <Smile className="w-6 h-6 text-[#4fc3a1]" />;
-    case 'Bone':
-    case 'Activity':
-      return <Activity className="w-6 h-6 text-[#4fc3a1]" />;
-    default:
-      return <Stethoscope className="w-6 h-6 text-[#4fc3a1]" />;
-  }
+function getSpecialtyIcon(iconName?: string | null, specialtyName?: string | null) {
+  const visual = getSpecialtyVisual(specialtyName, iconName);
+  return <span className={visual.iconTextClass}>{visual.renderIcon('w-6 h-6')}</span>;
 }
 
 export default function AdminPortalPage() {
@@ -1345,8 +1333,8 @@ export default function AdminPortalPage() {
                           <div>
                             <div className="flex items-start justify-between gap-3">
                               <div className="flex items-start gap-3.5 min-w-0">
-                                <div className="w-12 h-12 rounded-2xl bg-emerald-50 text-[#4fc3a1] flex items-center justify-center border border-emerald-100 shadow-xs shrink-0 group-hover:scale-105 transition-transform">
-                                  {getSpecialtyIcon(s.iconUrl)}
+                                <div className="w-12 h-12 rounded-2xl bg-slate-50 flex items-center justify-center border border-slate-200 shadow-xs shrink-0 group-hover:scale-105 transition-transform">
+                                  {getSpecialtyIcon(s.iconUrl, s.name)}
                                 </div>
                                 <div className="space-y-1 min-w-0">
                                   <div className="flex items-center gap-2 flex-wrap">
@@ -1400,13 +1388,10 @@ export default function AdminPortalPage() {
                                   {specDoctors.slice(0, 4).map((doc) => (
                                     <img
                                       key={doc.id}
-                                      src={
-                                        doc.user.avatarUrl ||
-                                        '/images/default-avatar.svg'
-                                      }
+                                      src={getDoctorPortrait(doc.user.avatarUrl, doc.user.fullName, doc.id)}
                                       alt={doc.user.fullName}
                                       title={doc.user.fullName}
-                                      className="inline-block h-6 w-6 rounded-full ring-2 ring-white object-cover"
+                                      className="inline-block h-7 w-7 rounded-full ring-2 ring-white bg-sky-50 object-contain object-bottom pt-0.5"
                                     />
                                   ))}
                                 </div>
@@ -1493,14 +1478,13 @@ export default function AdminPortalPage() {
                         <div>
                           <div className="flex items-start justify-between gap-3">
                             <div className="flex items-start gap-3.5 min-w-0">
-                              <img
-                                src={
-                                  doc.user.avatarUrl ||
-                                  '/images/default-avatar.svg'
-                                }
-                                alt={doc.user.fullName}
-                                className="w-16 h-16 rounded-2xl object-cover border-2 border-emerald-100 shadow-xs shrink-0"
-                              />
+                              <div className="w-16 h-16 rounded-2xl bg-gradient-to-b from-sky-100 to-slate-50 border-2 border-emerald-100 shadow-xs shrink-0 overflow-hidden flex items-end justify-center">
+                                <img
+                                  src={getDoctorPortrait(doc.user.avatarUrl, doc.user.fullName, doc.id)}
+                                  alt={doc.user.fullName}
+                                  className="w-full h-full object-contain object-bottom pt-1"
+                                />
+                              </div>
                               <div className="space-y-1 min-w-0">
                                 <Badge variant="emerald" className="text-[10px] py-0.5">
                                   {doc.specialty?.name}

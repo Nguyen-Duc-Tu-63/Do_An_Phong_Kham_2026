@@ -36,6 +36,7 @@ import {
   STANDARD_MORNING_SLOTS,
   STANDARD_AFTERNOON_SLOTS,
 } from '@/lib/utils';
+import { getSpecialtyVisual, getDoctorPortrait } from '@/lib/specialty-visuals';
 
 interface SlotItem {
   time: string;
@@ -321,6 +322,7 @@ function BookingFormContent() {
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                   {specialties.map((spec) => {
                     const isSelected = selectedSpecialtyId === spec.id;
+                    const visual = getSpecialtyVisual(spec.name, spec.iconUrl);
                     return (
                       <div
                         key={spec.id}
@@ -332,13 +334,13 @@ function BookingFormContent() {
                         }`}
                       >
                         <div
-                          className={`w-11 h-11 rounded-xl flex items-center justify-center font-bold ${
+                          className={`w-11 h-11 rounded-xl border flex items-center justify-center shrink-0 transition-colors ${
                             isSelected
-                              ? 'bg-[#4fc3a1] text-white'
-                              : 'bg-slate-100 text-slate-600'
+                              ? 'bg-[#4fc3a1] border-[#4fc3a1] text-white'
+                              : `${visual.iconBgClass} ${visual.iconTextClass}`
                           }`}
                         >
-                          <Stethoscope className="w-5 h-5" />
+                          {visual.renderIcon('w-5 h-5')}
                         </div>
                         <div>
                           <p className="font-bold text-slate-800 text-sm">{spec.name}</p>
@@ -435,14 +437,13 @@ function BookingFormContent() {
                                     : 'border-slate-200 hover:border-slate-300 bg-white'
                                 }`}
                               >
-                                <img
-                                  src={
-                                    doc.user.avatarUrl ||
-                                    '/images/default-avatar.svg'
-                                  }
-                                  alt={doc.user.fullName}
-                                  className="w-12 h-12 rounded-xl object-cover"
-                                />
+                                <div className="w-14 h-14 rounded-2xl bg-gradient-to-b from-sky-100 to-slate-50 border border-sky-200 overflow-hidden shrink-0 flex items-end justify-center">
+                                  <img
+                                    src={getDoctorPortrait(doc.user.avatarUrl, doc.user.fullName, doc.id)}
+                                    alt={doc.user.fullName}
+                                    className="w-full h-full object-contain object-bottom pt-1"
+                                  />
+                                </div>
                                 <div className="flex-1 min-w-0">
                                   <p className="font-bold text-slate-800 text-xs truncate">
                                     {doc.user.fullName}

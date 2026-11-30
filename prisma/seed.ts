@@ -476,8 +476,37 @@ async function main() {
   ];
 
   const createdDoctorInfos: any[] = [];
+  let maleSeedIdx = 0;
+  let femaleSeedIdx = 0;
+  const femaleHints = [
+    'thị ',
+    'thanh nga',
+    'thanh hà',
+    'mai phương',
+    'minh châu',
+    'thu trang',
+    'thùy linh',
+    'kim ngân',
+    'đặng ngọc anh',
+    'hồng hạnh',
+    'bích ngọc',
+    'hải yến',
+    'ánh tuyết',
+    'diệu linh',
+    'thảo my',
+    'hoàng yến',
+  ];
 
   for (const docData of doctorsData) {
+    const lowerName = docData.fullName.toLowerCase();
+    const isFemale = femaleHints.some((kw) => lowerName.includes(kw));
+    const resolvedAvatar =
+      !docData.avatarUrl || docData.avatarUrl === '/images/default-avatar.svg'
+        ? isFemale
+          ? `/images/doctors/female-${String((femaleSeedIdx++ % 16) + 1).padStart(2, '0')}.png`
+          : `/images/doctors/male-${String((maleSeedIdx++ % 16) + 1).padStart(2, '0')}.png`
+        : docData.avatarUrl;
+
     const user = await prisma.user.create({
       data: {
         fullName: docData.fullName,
@@ -485,7 +514,7 @@ async function main() {
         phone: docData.phone,
         passwordHash: defaultPasswordHash,
         role: 'DOCTOR',
-        avatarUrl: docData.avatarUrl,
+        avatarUrl: resolvedAvatar,
       },
     });
 
