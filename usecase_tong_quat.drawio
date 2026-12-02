@@ -1,0 +1,198 @@
+<mxfile host="app.diagrams.net" modified="2026-12-03T00:35:00.000Z" agent="Antigravity" version="24.7.8" type="device">
+  <diagram id="careplus-usecase-general" name="UseCase Tổng Quát">
+    <mxGraphModel dx="1422" dy="850" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1240" pageHeight="920" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+
+        <!-- KHUNG HỆ THỐNG (UML SYSTEM BOUNDARY FRAME) -->
+        <mxCell id="sys_frame" value="Hệ thống phòng khám CarePlus+" style="shape=umlFrame;whiteSpace=wrap;html=1;pointerEvents=0;width=230;height=30;strokeColor=#000000;fillColor=#ffffff;fontColor=#000000;fontStyle=1;fontSize=13;" vertex="1" parent="1">
+          <mxGeometry x="210" y="30" width="820" height="850" as="geometry" />
+        </mxCell>
+
+        <!-- ==================== 3 TÁC NHÂN (ACTORS) ==================== -->
+        <mxCell id="actor_patient" value="Bệnh nhân" style="shape=umlActor;verticalLabelPosition=bottom;verticalAlign=top;html=1;outlineConnect=0;strokeColor=#000000;fillColor=#ffffff;fontColor=#000000;fontSize=13;fontStyle=0;" vertex="1" parent="1">
+          <mxGeometry x="80" y="245" width="35" height="70" as="geometry" />
+        </mxCell>
+
+        <mxCell id="actor_doctor" value="Bác sĩ" style="shape=umlActor;verticalLabelPosition=bottom;verticalAlign=top;html=1;outlineConnect=0;strokeColor=#000000;fillColor=#ffffff;fontColor=#000000;fontSize=13;fontStyle=0;" vertex="1" parent="1">
+          <mxGeometry x="80" y="665" width="35" height="70" as="geometry" />
+        </mxCell>
+
+        <mxCell id="actor_admin" value="Quản trị viên / Lễ tân" style="shape=umlActor;verticalLabelPosition=bottom;verticalAlign=top;html=1;outlineConnect=0;strokeColor=#000000;fillColor=#ffffff;fontColor=#000000;fontSize=13;fontStyle=0;" vertex="1" parent="1">
+          <mxGeometry x="1115" y="435" width="35" height="70" as="geometry" />
+        </mxCell>
+
+        <!-- ==================== USE CASE TRUNG TÂM: ĐĂNG NHẬP ==================== -->
+        <mxCell id="uc_login" value="Đăng nhập" style="ellipse;whiteSpace=wrap;html=1;strokeColor=#000000;fillColor=#ffffff;fontColor=#000000;fontSize=13;fontStyle=0;" vertex="1" parent="1">
+          <mxGeometry x="555" y="445" width="130" height="55" as="geometry" />
+        </mxCell>
+
+        <!-- ==================== CÁC USE CASE CỦA BỆNH NHÂN ==================== -->
+        <mxCell id="uc_view_info" value="Xem thông tin chuyên khoa/bác sĩ" style="ellipse;whiteSpace=wrap;html=1;strokeColor=#000000;fillColor=#ffffff;fontColor=#000000;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="300" y="65" width="190" height="54" as="geometry" />
+        </mxCell>
+
+        <mxCell id="uc_chatbot" value="Tư vấn triệu chứng với trợ lý ảo" style="ellipse;whiteSpace=wrap;html=1;strokeColor=#000000;fillColor=#ffffff;fontColor=#000000;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="285" y="135" width="185" height="54" as="geometry" />
+        </mxCell>
+
+        <mxCell id="uc_book" value="Đặt lịch khám bệnh" style="ellipse;whiteSpace=wrap;html=1;strokeColor=#000000;fillColor=#ffffff;fontColor=#000000;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="275" y="205" width="165" height="50" as="geometry" />
+        </mxCell>
+
+        <mxCell id="uc_register" value="Đăng ký tài khoản" style="ellipse;whiteSpace=wrap;html=1;strokeColor=#000000;fillColor=#ffffff;fontColor=#000000;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="265" y="272" width="155" height="48" as="geometry" />
+        </mxCell>
+
+        <mxCell id="uc_track_cancel" value="Theo dõi lịch và hủy lịch" style="ellipse;whiteSpace=wrap;html=1;strokeColor=#000000;fillColor=#ffffff;fontColor=#000000;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="275" y="338" width="175" height="50" as="geometry" />
+        </mxCell>
+
+        <mxCell id="uc_records" value="Xem lịch sử bệnh án và đơn thuốc điện tử" style="ellipse;whiteSpace=wrap;html=1;strokeColor=#000000;fillColor=#ffffff;fontColor=#000000;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="265" y="406" width="195" height="56" as="geometry" />
+        </mxCell>
+
+        <mxCell id="uc_profile" value="Quản lý thông tin cá nhân" style="ellipse;whiteSpace=wrap;html=1;strokeColor=#000000;fillColor=#ffffff;fontColor=#000000;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="275" y="482" width="175" height="50" as="geometry" />
+        </mxCell>
+
+        <!-- ==================== CÁC USE CASE CỦA BÁC SĨ ==================== -->
+        <mxCell id="uc_doc_queue" value="Quản lý hàng chờ và lịch hẹn khám" style="ellipse;whiteSpace=wrap;html=1;strokeColor=#000000;fillColor=#ffffff;fontColor=#000000;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="265" y="575" width="190" height="54" as="geometry" />
+        </mxCell>
+
+        <mxCell id="uc_doc_exam" value="Khám lâm sàng và lập hồ sơ bệnh án" style="ellipse;whiteSpace=wrap;html=1;strokeColor=#000000;fillColor=#ffffff;fontColor=#000000;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="285" y="650" width="195" height="56" as="geometry" />
+        </mxCell>
+
+        <mxCell id="uc_doc_rx" value="Kê đơn thuốc điện tử" style="ellipse;whiteSpace=wrap;html=1;strokeColor=#000000;fillColor=#ffffff;fontColor=#000000;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="325" y="728" width="165" height="50" as="geometry" />
+        </mxCell>
+
+        <mxCell id="uc_doc_busy" value="Báo bận đột xuất" style="ellipse;whiteSpace=wrap;html=1;strokeColor=#000000;fillColor=#ffffff;fontColor=#000000;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="380" y="800" width="155" height="48" as="geometry" />
+        </mxCell>
+
+        <!-- ==================== CÁC USE CASE CỦA QUẢN TRỊ VIÊN / LỄ TÂN ==================== -->
+        <mxCell id="uc_admin_stats" value="Xem thống kê và biểu đồ báo cáo" style="ellipse;whiteSpace=wrap;html=1;strokeColor=#000000;fillColor=#ffffff;fontColor=#000000;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="770" y="220" width="190" height="56" as="geometry" />
+        </mxCell>
+
+        <mxCell id="uc_admin_appts" value="Quản lý và phân công lịch hẹn" style="ellipse;whiteSpace=wrap;html=1;strokeColor=#000000;fillColor=#ffffff;fontColor=#000000;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="795" y="325" width="185" height="54" as="geometry" />
+        </mxCell>
+
+        <mxCell id="uc_admin_reassign" value="Xử lý đổi bác sĩ khẩn cấp" style="ellipse;whiteSpace=wrap;html=1;strokeColor=#000000;fillColor=#ffffff;fontColor=#000000;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="805" y="435" width="175" height="52" as="geometry" />
+        </mxCell>
+
+        <mxCell id="uc_admin_spec" value="Quản lý chuyên khoa" style="ellipse;whiteSpace=wrap;html=1;strokeColor=#000000;fillColor=#ffffff;fontColor=#000000;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="795" y="540" width="165" height="50" as="geometry" />
+        </mxCell>
+
+        <mxCell id="uc_admin_doc" value="Quản lý bác sĩ" style="ellipse;whiteSpace=wrap;html=1;strokeColor=#000000;fillColor=#ffffff;fontColor=#000000;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="770" y="645" width="160" height="50" as="geometry" />
+        </mxCell>
+
+        <!-- ==================== ĐƯỜNG NỐI: BỆNH NHÂN -> USE CASE ==================== -->
+        <mxCell id="e_pat_1" style="endArrow=open;endFill=0;html=1;strokeColor=#000000;" edge="1" parent="1" source="actor_patient" target="uc_view_info">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e_pat_2" style="endArrow=open;endFill=0;html=1;strokeColor=#000000;" edge="1" parent="1" source="actor_patient" target="uc_chatbot">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e_pat_3" style="endArrow=open;endFill=0;html=1;strokeColor=#000000;" edge="1" parent="1" source="actor_patient" target="uc_book">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e_pat_4" style="endArrow=open;endFill=0;html=1;strokeColor=#000000;" edge="1" parent="1" source="actor_patient" target="uc_register">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e_pat_5" style="endArrow=open;endFill=0;html=1;strokeColor=#000000;" edge="1" parent="1" source="actor_patient" target="uc_track_cancel">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e_pat_6" style="endArrow=open;endFill=0;html=1;strokeColor=#000000;" edge="1" parent="1" source="actor_patient" target="uc_records">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e_pat_7" style="endArrow=open;endFill=0;html=1;strokeColor=#000000;" edge="1" parent="1" source="actor_patient" target="uc_profile">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <!-- ==================== ĐƯỜNG NỐI: BÁC SĨ -> USE CASE ==================== -->
+        <mxCell id="e_doc_1" style="endArrow=open;endFill=0;html=1;strokeColor=#000000;" edge="1" parent="1" source="actor_doctor" target="uc_doc_queue">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e_doc_2" style="endArrow=open;endFill=0;html=1;strokeColor=#000000;" edge="1" parent="1" source="actor_doctor" target="uc_doc_exam">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e_doc_3" style="endArrow=open;endFill=0;html=1;strokeColor=#000000;" edge="1" parent="1" source="actor_doctor" target="uc_doc_rx">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e_doc_4" style="endArrow=open;endFill=0;html=1;strokeColor=#000000;" edge="1" parent="1" source="actor_doctor" target="uc_doc_busy">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <!-- ==================== ĐƯỜNG NỐI: QUẢN TRỊ VIÊN -> USE CASE ==================== -->
+        <mxCell id="e_adm_1" style="endArrow=open;endFill=0;html=1;strokeColor=#000000;" edge="1" parent="1" source="actor_admin" target="uc_admin_stats">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e_adm_2" style="endArrow=open;endFill=0;html=1;strokeColor=#000000;" edge="1" parent="1" source="actor_admin" target="uc_admin_appts">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e_adm_3" style="endArrow=open;endFill=0;html=1;strokeColor=#000000;" edge="1" parent="1" source="actor_admin" target="uc_admin_reassign">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e_adm_4" style="endArrow=open;endFill=0;html=1;strokeColor=#000000;" edge="1" parent="1" source="actor_admin" target="uc_admin_spec">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e_adm_5" style="endArrow=open;endFill=0;html=1;strokeColor=#000000;" edge="1" parent="1" source="actor_admin" target="uc_admin_doc">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <!-- ==================== QUAN HỆ <<include>> TỚI ĐĂNG NHẬP ==================== -->
+        <!-- Nhóm Bệnh nhân cần xác thực tài khoản -->
+        <mxCell id="inc_pat_track" value="&lt;&lt;include&gt;&gt;" style="endArrow=open;endFill=0;dashed=1;html=0;strokeColor=#000000;fontSize=10;labelBackgroundColor=#ffffff;" edge="1" parent="1" source="uc_track_cancel" target="uc_login">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="inc_pat_rec" value="&lt;&lt;include&gt;&gt;" style="endArrow=open;endFill=0;dashed=1;html=0;strokeColor=#000000;fontSize=10;labelBackgroundColor=#ffffff;" edge="1" parent="1" source="uc_records" target="uc_login">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="inc_pat_prof" value="&lt;&lt;include&gt;&gt;" style="endArrow=open;endFill=0;dashed=1;html=0;strokeColor=#000000;fontSize=10;labelBackgroundColor=#ffffff;" edge="1" parent="1" source="uc_profile" target="uc_login">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <!-- Nhóm Bác sĩ -->
+        <mxCell id="inc_doc_queue" value="&lt;&lt;include&gt;&gt;" style="endArrow=open;endFill=0;dashed=1;html=0;strokeColor=#000000;fontSize=10;labelBackgroundColor=#ffffff;" edge="1" parent="1" source="uc_doc_queue" target="uc_login">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="inc_doc_exam" value="&lt;&lt;include&gt;&gt;" style="endArrow=open;endFill=0;dashed=1;html=0;strokeColor=#000000;fontSize=10;labelBackgroundColor=#ffffff;" edge="1" parent="1" source="uc_doc_exam" target="uc_login">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="inc_doc_rx" value="&lt;&lt;include&gt;&gt;" style="endArrow=open;endFill=0;dashed=1;html=0;strokeColor=#000000;fontSize=10;labelBackgroundColor=#ffffff;" edge="1" parent="1" source="uc_doc_rx" target="uc_login">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="inc_doc_busy" value="&lt;&lt;include&gt;&gt;" style="endArrow=open;endFill=0;dashed=1;html=0;strokeColor=#000000;fontSize=10;labelBackgroundColor=#ffffff;" edge="1" parent="1" source="uc_doc_busy" target="uc_login">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <!-- Nhóm Quản trị viên / Lễ tân -->
+        <mxCell id="inc_adm_stats" value="&lt;&lt;include&gt;&gt;" style="endArrow=open;endFill=0;dashed=1;html=0;strokeColor=#000000;fontSize=10;labelBackgroundColor=#ffffff;" edge="1" parent="1" source="uc_admin_stats" target="uc_login">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="inc_adm_appts" value="&lt;&lt;include&gt;&gt;" style="endArrow=open;endFill=0;dashed=1;html=0;strokeColor=#000000;fontSize=10;labelBackgroundColor=#ffffff;" edge="1" parent="1" source="uc_admin_appts" target="uc_login">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="inc_adm_reass" value="&lt;&lt;include&gt;&gt;" style="endArrow=open;endFill=0;dashed=1;html=0;strokeColor=#000000;fontSize=10;labelBackgroundColor=#ffffff;" edge="1" parent="1" source="uc_admin_reassign" target="uc_login">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="inc_adm_spec" value="&lt;&lt;include&gt;&gt;" style="endArrow=open;endFill=0;dashed=1;html=0;strokeColor=#000000;fontSize=10;labelBackgroundColor=#ffffff;" edge="1" parent="1" source="uc_admin_spec" target="uc_login">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="inc_adm_doc" value="&lt;&lt;include&gt;&gt;" style="endArrow=open;endFill=0;dashed=1;html=0;strokeColor=#000000;fontSize=10;labelBackgroundColor=#ffffff;" edge="1" parent="1" source="uc_admin_doc" target="uc_login">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>
