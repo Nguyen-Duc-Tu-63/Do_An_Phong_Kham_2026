@@ -63,3 +63,28 @@ body {
 ::-webkit-scrollbar-thumb:hover {
   background: #4fc3a1;
 }
+
+/* Dedicated print layout for Clinic Check-in Slip */
+@media print {
+  body * {
+    visibility: hidden;
+  }
+  #printable-checkin-slip,
+  #printable-checkin-slip * {
+    visibility: visible;
+  }
+  #printable-checkin-slip {
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 100%;
+    padding: 16px !important;
+    margin: 0 !important;
+    border: none !important;
+    box-shadow: none !important;
+    background: #ffffff !important;
+  }
+  .no-print {
+    display: none !important;
+  }
+}

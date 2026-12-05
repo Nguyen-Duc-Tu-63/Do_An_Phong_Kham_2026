@@ -1,0 +1,139 @@
+<mxfile host="app.diagrams.net" modified="2026-12-06T00:49:00.000Z" agent="Antigravity" version="24.7.8" type="device">
+  <!-- TAB 1: PHÂN RÃ QUẢN LÝ HÀNG CHỜ VÀ LỊCH HẸN KHÁM -->
+  <diagram id="uc-doc-queue" name="1. Quản lý hàng chờ &amp; lịch khám">
+    <mxGraphModel dx="1280" dy="720" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1020" pageHeight="540" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="f1" value="Phân rã: Quản lý hàng chờ và lịch hẹn khám" style="shape=umlFrame;whiteSpace=wrap;html=1;pointerEvents=0;width=310;height=30;strokeColor=#000000;fillColor=#ffffff;fontColor=#000000;fontStyle=1;fontSize=13;" vertex="1" parent="1">
+          <mxGeometry x="200" y="35" width="740" height="445" as="geometry" />
+        </mxCell>
+        <mxCell id="act" value="Bác sĩ" style="shape=umlActor;verticalLabelPosition=bottom;verticalAlign=top;html=1;outlineConnect=0;strokeColor=#000000;fillColor=#ffffff;fontColor=#000000;fontSize=13;" vertex="1" parent="1">
+          <mxGeometry x="75" y="220" width="35" height="70" as="geometry" />
+        </mxCell>
+        <mxCell id="parent_uc" value="Quản lý hàng chờ và lịch hẹn khám" style="ellipse;whiteSpace=wrap;html=1;strokeColor=#000000;fillColor=#ffffff;fontColor=#000000;fontSize=13;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="255" y="225" width="195" height="58" as="geometry" />
+        </mxCell>
+        <mxCell id="sub1" value="Xem thống kê ca trực trong ngày" style="ellipse;whiteSpace=wrap;html=1;strokeColor=#000000;fillColor=#ffffff;fontColor=#000000;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="625" y="80" width="225" height="52" as="geometry" />
+        </mxCell>
+        <mxCell id="sub2" value="Xem danh sách bệnh nhân chờ khám" style="ellipse;whiteSpace=wrap;html=1;strokeColor=#000000;fillColor=#ffffff;fontColor=#000000;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="635" y="180" width="230" height="52" as="geometry" />
+        </mxCell>
+        <mxCell id="sub3" value="Lọc ca khám (Hôm nay / Sắp tới / Đã khám)" style="ellipse;whiteSpace=wrap;html=1;strokeColor=#000000;fillColor=#ffffff;fontColor=#000000;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="635" y="280" width="245" height="54" as="geometry" />
+        </mxCell>
+        <mxCell id="sub4" value="Xem triệu chứng khai báo ban đầu" style="ellipse;whiteSpace=wrap;html=1;strokeColor=#000000;fillColor=#ffffff;fontColor=#000000;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="625" y="380" width="225" height="52" as="geometry" />
+        </mxCell>
+        <mxCell id="e0" style="endArrow=open;endFill=0;html=1;strokeColor=#000000;" edge="1" parent="1" source="act" target="parent_uc">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e1" value="&lt;&lt;include&gt;&gt;" style="endArrow=open;endFill=0;dashed=1;html=0;strokeColor=#000000;fontSize=10;labelBackgroundColor=#ffffff;" edge="1" parent="1" source="parent_uc" target="sub1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e2" value="&lt;&lt;include&gt;&gt;" style="endArrow=open;endFill=0;dashed=1;html=0;strokeColor=#000000;fontSize=10;labelBackgroundColor=#ffffff;" edge="1" parent="1" source="parent_uc" target="sub2">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e3" value="&lt;&lt;extend&gt;&gt;" style="endArrow=open;endFill=0;dashed=1;html=0;strokeColor=#000000;fontSize=10;labelBackgroundColor=#ffffff;" edge="1" parent="1" source="sub3" target="parent_uc">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e4" value="&lt;&lt;extend&gt;&gt;" style="endArrow=open;endFill=0;dashed=1;html=0;strokeColor=#000000;fontSize=10;labelBackgroundColor=#ffffff;" edge="1" parent="1" source="sub4" target="parent_uc">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+
+  <!-- TAB 2: PHÂN RÃ KHÁM LÂM SÀNG, LẬP HỒ SƠ BỆNH ÁN & KÊ ĐƠN THUỐC -->
+  <diagram id="uc-doc-exam" name="2. Khám lâm sàng &amp; Kê đơn">
+    <mxGraphModel dx="1280" dy="720" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1040" pageHeight="580" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="f1" value="Phân rã: Khám lâm sàng và lập hồ sơ bệnh án" style="shape=umlFrame;whiteSpace=wrap;html=1;pointerEvents=0;width=320;height=30;strokeColor=#000000;fillColor=#ffffff;fontColor=#000000;fontStyle=1;fontSize=13;" vertex="1" parent="1">
+          <mxGeometry x="200" y="35" width="760" height="495" as="geometry" />
+        </mxCell>
+        <mxCell id="act" value="Bác sĩ" style="shape=umlActor;verticalLabelPosition=bottom;verticalAlign=top;html=1;outlineConnect=0;strokeColor=#000000;fillColor=#ffffff;fontColor=#000000;fontSize=13;" vertex="1" parent="1">
+          <mxGeometry x="75" y="245" width="35" height="70" as="geometry" />
+        </mxCell>
+        <mxCell id="parent_uc" value="Khám lâm sàng và lập hồ sơ bệnh án" style="ellipse;whiteSpace=wrap;html=1;strokeColor=#000000;fillColor=#ffffff;fontColor=#000000;fontSize=13;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="250" y="250" width="205" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="sub1" value="Ghi nhận triệu chứng lâm sàng" style="ellipse;whiteSpace=wrap;html=1;strokeColor=#000000;fillColor=#ffffff;fontColor=#000000;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="630" y="65" width="220" height="50" as="geometry" />
+        </mxCell>
+        <mxCell id="sub2" value="Nhập kết luận chẩn đoán y khoa" style="ellipse;whiteSpace=wrap;html=1;strokeColor=#000000;fillColor=#ffffff;fontColor=#000000;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="645" y="158" width="220" height="50" as="geometry" />
+        </mxCell>
+        <mxCell id="sub3" value="Nhập lời khuyên và dặn dò điều trị" style="ellipse;whiteSpace=wrap;html=1;strokeColor=#000000;fillColor=#ffffff;fontColor=#000000;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="650" y="254" width="225" height="52" as="geometry" />
+        </mxCell>
+        <mxCell id="sub4" value="Kê đơn thuốc điện tử (Thêm/Xóa thuốc)" style="ellipse;whiteSpace=wrap;html=1;strokeColor=#000000;fillColor=#ffffff;fontColor=#000000;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="645" y="352" width="240" height="52" as="geometry" />
+        </mxCell>
+        <mxCell id="sub5" value="Hoàn tất ca khám và phát hành bệnh án" style="ellipse;whiteSpace=wrap;html=1;strokeColor=#000000;fillColor=#ffffff;fontColor=#000000;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="630" y="445" width="240" height="52" as="geometry" />
+        </mxCell>
+        <mxCell id="e0" style="endArrow=open;endFill=0;html=1;strokeColor=#000000;" edge="1" parent="1" source="act" target="parent_uc">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e1" value="&lt;&lt;include&gt;&gt;" style="endArrow=open;endFill=0;dashed=1;html=0;strokeColor=#000000;fontSize=10;labelBackgroundColor=#ffffff;" edge="1" parent="1" source="parent_uc" target="sub1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e2" value="&lt;&lt;include&gt;&gt;" style="endArrow=open;endFill=0;dashed=1;html=0;strokeColor=#000000;fontSize=10;labelBackgroundColor=#ffffff;" edge="1" parent="1" source="parent_uc" target="sub2">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e3" value="&lt;&lt;extend&gt;&gt;" style="endArrow=open;endFill=0;dashed=1;html=0;strokeColor=#000000;fontSize=10;labelBackgroundColor=#ffffff;" edge="1" parent="1" source="sub3" target="parent_uc">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e4" value="&lt;&lt;extend&gt;&gt;" style="endArrow=open;endFill=0;dashed=1;html=0;strokeColor=#000000;fontSize=10;labelBackgroundColor=#ffffff;" edge="1" parent="1" source="sub4" target="parent_uc">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e5" value="&lt;&lt;include&gt;&gt;" style="endArrow=open;endFill=0;dashed=1;html=0;strokeColor=#000000;fontSize=10;labelBackgroundColor=#ffffff;" edge="1" parent="1" source="parent_uc" target="sub5">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+
+  <!-- TAB 3: PHÂN RÃ BÁO BẬN ĐỘT XUẤT -->
+  <diagram id="uc-doc-busy" name="3. Báo bận đột xuất">
+    <mxGraphModel dx="1280" dy="720" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1020" pageHeight="480" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="f1" value="Phân rã: Báo bận đột xuất" style="shape=umlFrame;whiteSpace=wrap;html=1;pointerEvents=0;width=210;height=30;strokeColor=#000000;fillColor=#ffffff;fontColor=#000000;fontStyle=1;fontSize=13;" vertex="1" parent="1">
+          <mxGeometry x="200" y="40" width="740" height="380" as="geometry" />
+        </mxCell>
+        <mxCell id="act" value="Bác sĩ" style="shape=umlActor;verticalLabelPosition=bottom;verticalAlign=top;html=1;outlineConnect=0;strokeColor=#000000;fillColor=#ffffff;fontColor=#000000;fontSize=13;" vertex="1" parent="1">
+          <mxGeometry x="75" y="195" width="35" height="70" as="geometry" />
+        </mxCell>
+        <mxCell id="parent_uc" value="Báo bận đột xuất" style="ellipse;whiteSpace=wrap;html=1;strokeColor=#000000;fillColor=#ffffff;fontColor=#000000;fontSize=13;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="265" y="202" width="175" height="56" as="geometry" />
+        </mxCell>
+        <mxCell id="sub1" value="Nhập lý do báo bận khẩn cấp" style="ellipse;whiteSpace=wrap;html=1;strokeColor=#000000;fillColor=#ffffff;fontColor=#000000;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="620" y="95" width="225" height="52" as="geometry" />
+        </mxCell>
+        <mxCell id="sub2" value="Chuyển lịch sang trạng thái cần đổi bác sĩ" style="ellipse;whiteSpace=wrap;html=1;strokeColor=#000000;fillColor=#ffffff;fontColor=#000000;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="630" y="204" width="245" height="54" as="geometry" />
+        </mxCell>
+        <mxCell id="sub3" value="Gửi thông báo khẩn cho Quản trị viên" style="ellipse;whiteSpace=wrap;html=1;strokeColor=#000000;fillColor=#ffffff;fontColor=#000000;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="620" y="315" width="235" height="52" as="geometry" />
+        </mxCell>
+        <mxCell id="e0" style="endArrow=open;endFill=0;html=1;strokeColor=#000000;" edge="1" parent="1" source="act" target="parent_uc">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e1" value="&lt;&lt;include&gt;&gt;" style="endArrow=open;endFill=0;dashed=1;html=0;strokeColor=#000000;fontSize=10;labelBackgroundColor=#ffffff;" edge="1" parent="1" source="parent_uc" target="sub1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e2" value="&lt;&lt;include&gt;&gt;" style="endArrow=open;endFill=0;dashed=1;html=0;strokeColor=#000000;fontSize=10;labelBackgroundColor=#ffffff;" edge="1" parent="1" source="parent_uc" target="sub2">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e3" value="&lt;&lt;include&gt;&gt;" style="endArrow=open;endFill=0;dashed=1;html=0;strokeColor=#000000;fontSize=10;labelBackgroundColor=#ffffff;" edge="1" parent="1" source="parent_uc" target="sub3">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

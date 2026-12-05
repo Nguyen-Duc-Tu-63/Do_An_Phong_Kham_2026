@@ -98,13 +98,19 @@ export async function PUT(request: Request) {
       doctorId: currentUser.doctorId,
     };
 
+    const cookiePayload = {
+      id: updatedUser.id,
+      role: updatedUser.role,
+      doctorId: currentUser.doctorId,
+    };
+
     const response = NextResponse.json({
       success: true,
       message: 'Cập nhật thông tin thành công',
       user: updatedSession,
     });
 
-    response.cookies.set(AUTH_COOKIE_NAME, JSON.stringify(updatedSession), {
+    response.cookies.set(AUTH_COOKIE_NAME, JSON.stringify(cookiePayload), {
       httpOnly: true,
       path: '/',
       maxAge: 60 * 60 * 24 * 7,

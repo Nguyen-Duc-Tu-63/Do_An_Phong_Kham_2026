@@ -42,9 +42,23 @@ import {
   Award,
   CalendarDays,
   Percent,
+  Printer,
+  FileText,
+  XCircle,
+  User,
+  RefreshCw,
+  Copy,
+  ClipboardCheck,
+  Pill,
 } from 'lucide-react';
 import { toast } from 'sonner';
-import { formatDate, formatCurrency, getStatusBadgeStyle, getStatusLabel } from '@/lib/utils';
+import {
+  formatDate,
+  formatCurrency,
+  getStatusBadgeStyle,
+  getStatusLabel,
+  ALL_STANDARD_SLOTS,
+} from '@/lib/utils';
 import { getSpecialtyVisual, getDoctorPortrait } from '@/lib/specialty-visuals';
 import {
   ResponsiveContainer,
@@ -100,6 +114,16 @@ export default function AdminPortalPage() {
   const [filterStatus, setFilterStatus] = useState<string>('');
   const [filterSpecialty, setFilterSpecialty] = useState<string>('');
   const [filterDoctor, setFilterDoctor] = useState<string>('');
+  const [appointmentSearchQuery, setAppointmentSearchQuery] = useState<string>('');
+
+  // Appointment Detail & Reception Check-in Slip Modals
+  const [selectedDetailAppt, setSelectedDetailAppt] = useState<Appointment | null>(null);
+  const [detailDoctorId, setDetailDoctorId] = useState<string>('');
+  const [detailDate, setDetailDate] = useState<string>('');
+  const [detailTime, setDetailTime] = useState<string>('');
+  const [isUpdatingDetail, setIsUpdatingDetail] = useState<boolean>(false);
+  const [confirmCancelInModal, setConfirmCancelInModal] = useState<boolean>(false);
+  const [printSlipAppt, setPrintSlipAppt] = useState<Appointment | null>(null);
 
   // Filters for Doctors Tab
   const [doctorSearchQuery, setDoctorSearchQuery] = useState<string>('');
@@ -214,8 +238,107 @@ export default function AdminPortalPage() {
     if (filterStatus && a.status !== filterStatus) return false;
     if (filterSpecialty && a.specialtyId !== filterSpecialty) return false;
     if (filterDoctor && a.doctorId !== filterDoctor) return false;
+    if (appointmentSearchQuery.trim()) {
+      const q = appointmentSearchQuery.toLowerCase().trim();
+      const nameMatch = a.patient?.fullName?.toLowerCase().includes(q);
+      const phoneMatch = a.patient?.phone?.toLowerCase().includes(q);
+      const emailMatch = a.patient?.email?.toLowerCase().includes(q);
+      const codeMatch = `pk-${a.id.substring(0, 8)}`.toLowerCase().includes(q);
+      return Boolean(nameMatch || phoneMatch || emailMatch || codeMatch);
+    }
     return true;
   });
+
+  const handleOpenAppointmentDetail = (appt: Appointment) => {
+    setSelectedDetailAppt(appt);
+    setDetailDoctorId(appt.doctorId || '');
+    setDetailDate(appt.appointmentDate);
+    setDetailTime(appt.appointmentTime);
+    setConfirmCancelInModal(false);
+  };
+
+  const handleSaveDetailCoordination = async () => {
+    if (!selectedDetailAppt) return;
+    if (!detailDoctorId) {
+      toast.error('Vui lòng chọn bác sĩ phụ trách để phân công & xác nhận lịch');
+      return;
+    }
+
+    setIsUpdatingDetail(true);
+    try {
+      const res = await fetch('/api/appointments/reassign', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          appointmentId: selectedDetailAppt.id,
+          doctorId: detailDoctorId,
+          appointmentDate: detailDate || selectedDetailAppt.appointmentDate,
+          appointmentTime: detailTime || selectedDetailAppt.appointmentTime,
+        }),
+      });
+
+      const data = await res.json();
+      if (res.ok) {
+        toast.success('Đã lưu phân công bác sĩ & xác nhận lịch hẹn thành công!');
+        await loadAdminData();
+        setSelectedDetailAppt((prev) =>
+          prev
+            ? {
+                ...prev,
+                doctorId: data.doctorId,
+                doctor: data.doctor || doctors.find((d) => d.id === detailDoctorId) || prev.doctor,
+                appointmentDate: data.appointmentDate,
+                appointmentTime: data.appointmentTime,
+                status: 'CONFIRMED',
+              }
+            : null
+        );
+      } else {
+        toast.error(data.error || 'Cập nhật phân công thất bại');
+      }
+    } catch (e) {
+      toast.error('Lỗi kết nối khi cập nhật lịch hẹn');
+    } finally {
+      setIsUpdatingDetail(false);
+    }
+  };
+
+  const handleQuickStatusUpdate = async (
+    appt: Appointment,
+    newStatus: 'CONFIRMED' | 'CANCELLED' | 'PENDING'
+  ) => {
+    setIsUpdatingDetail(true);
+    try {
+      const res = await fetch('/api/appointments', {
+        method: 'PATCH',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          appointmentId: appt.id,
+          status: newStatus,
+        }),
+      });
+
+      const data = await res.json();
+      if (res.ok) {
+        const msg =
+          newStatus === 'CONFIRMED'
+            ? 'Đã xác nhận lịch khám cho bệnh nhân!'
+            : newStatus === 'CANCELLED'
+            ? 'Đã hủy lịch hẹn thành công!'
+            : 'Đã khôi phục lịch hẹn về trạng thái chờ!';
+        toast.success(msg);
+        setConfirmCancelInModal(false);
+        await loadAdminData();
+        setSelectedDetailAppt((prev) => (prev && prev.id === appt.id ? { ...prev, status: newStatus } : prev));
+      } else {
+        toast.error(data.error || 'Cập nhật trạng thái thất bại');
+      }
+    } catch (e) {
+      toast.error('Lỗi kết nối máy chủ');
+    } finally {
+      setIsUpdatingDetail(false);
+    }
+  };
 
   const filteredDoctorsList = doctors.filter((d) => {
     if (doctorSpecialtyFilter && d.specialtyId !== doctorSpecialtyFilter) return false;
@@ -1115,47 +1238,65 @@ export default function AdminPortalPage() {
 
             {/* TAB 2: BẢNG TỔNG HỢP LỊCH HẸN */}
             {activeTab === 'appointments' && (
-              <div className="space-y-6">
-                {/* FILTERS */}
-                <div className="bg-slate-50 p-4 rounded-2xl border border-slate-200 grid grid-cols-1 sm:grid-cols-3 gap-4">
-                  <Select
-                    label="Lọc Theo Trạng Thái"
-                    value={filterStatus}
-                    onChange={(e) => setFilterStatus(e.target.value)}
-                  >
-                    <option value="">Tất cả trạng thái</option>
-                    <option value="PENDING">Chờ sắp xếp bác sĩ</option>
-                    <option value="CONFIRMED">Đã xác nhận</option>
-                    <option value="COMPLETED">Đã hoàn thành khám</option>
-                    <option value="NEEDS_REASSIGNMENT">Cần đổi bác sĩ gấp</option>
-                    <option value="CANCELLED">Đã hủy lịch</option>
-                  </Select>
+              <div className="space-y-5">
+                {/* SEARCH & FILTERS */}
+                <div className="bg-slate-50 p-4 rounded-2xl border border-slate-200 space-y-4">
+                  <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+                    <div className="relative flex-1">
+                      <Search className="w-4 h-4 absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400" />
+                      <input
+                        type="text"
+                        placeholder="Tìm nhanh theo Họ tên bệnh nhân, Số điện thoại, Email hoặc Mã phiếu (PK-...)..."
+                        value={appointmentSearchQuery}
+                        onChange={(e) => setAppointmentSearchQuery(e.target.value)}
+                        className="w-full pl-10 pr-4 py-2.5 bg-white border border-slate-200 rounded-xl text-slate-800 text-xs sm:text-sm focus:outline-none focus:ring-2 focus:ring-[#4fc3a1]"
+                      />
+                    </div>
+                    <span className="text-[11px] font-semibold text-emerald-700 bg-emerald-50 border border-emerald-200 px-3 py-2 rounded-xl shrink-0">
+                      💡 Nhấp vào dòng cuộc hẹn bất kỳ để xem hồ sơ bệnh nhân & in phiếu khám
+                    </span>
+                  </div>
 
-                  <Select
-                    label="Lọc Theo Chuyên Khoa"
-                    value={filterSpecialty}
-                    onChange={(e) => setFilterSpecialty(e.target.value)}
-                  >
-                    <option value="">Tất cả chuyên khoa</option>
-                    {specialties.map((s) => (
-                      <option key={s.id} value={s.id}>
-                        {s.name}
-                      </option>
-                    ))}
-                  </Select>
+                  <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
+                    <Select
+                      label="Lọc Theo Trạng Thái"
+                      value={filterStatus}
+                      onChange={(e) => setFilterStatus(e.target.value)}
+                    >
+                      <option value="">Tất cả trạng thái</option>
+                      <option value="PENDING">Chờ sắp xếp bác sĩ</option>
+                      <option value="CONFIRMED">Đã xác nhận</option>
+                      <option value="COMPLETED">Đã hoàn thành khám</option>
+                      <option value="NEEDS_REASSIGNMENT">Cần đổi bác sĩ gấp</option>
+                      <option value="CANCELLED">Đã hủy lịch</option>
+                    </Select>
 
-                  <Select
-                    label="Lọc Theo Bác Sĩ"
-                    value={filterDoctor}
-                    onChange={(e) => setFilterDoctor(e.target.value)}
-                  >
-                    <option value="">Tất cả bác sĩ</option>
-                    {doctors.map((d) => (
-                      <option key={d.id} value={d.id}>
-                        {d.user.fullName}
-                      </option>
-                    ))}
-                  </Select>
+                    <Select
+                      label="Lọc Theo Chuyên Khoa"
+                      value={filterSpecialty}
+                      onChange={(e) => setFilterSpecialty(e.target.value)}
+                    >
+                      <option value="">Tất cả chuyên khoa</option>
+                      {specialties.map((s) => (
+                        <option key={s.id} value={s.id}>
+                          {s.name}
+                        </option>
+                      ))}
+                    </Select>
+
+                    <Select
+                      label="Lọc Theo Bác Sĩ"
+                      value={filterDoctor}
+                      onChange={(e) => setFilterDoctor(e.target.value)}
+                    >
+                      <option value="">Tất cả bác sĩ</option>
+                      {doctors.map((d) => (
+                        <option key={d.id} value={d.id}>
+                          {d.user.fullName}
+                        </option>
+                      ))}
+                    </Select>
+                  </div>
                 </div>
 
                 {/* TABLE */}
@@ -1172,62 +1313,109 @@ export default function AdminPortalPage() {
                       </tr>
                     </thead>
                     <tbody className="divide-y divide-slate-100 bg-white">
-                      {filteredAppointments.map((appt) => (
-                        <tr key={appt.id} className="hover:bg-slate-50">
-                          <td className="p-3.5 font-bold text-slate-800">
-                            {appt.patient?.fullName}
-                            <span className="block text-[11px] font-normal text-slate-500">
-                              {appt.patient?.phone}
-                            </span>
-                          </td>
-                          <td className="p-3.5 font-semibold text-slate-700">{appt.specialty?.name}</td>
-                          <td className="p-3.5 font-semibold text-slate-700">
-                            {appt.doctor ? appt.doctor.user.fullName : (
-                              <span className="text-amber-600 font-bold">Chưa phân công (Tự động)</span>
-                            )}
-                          </td>
-                          <td className="p-3.5 font-semibold text-slate-800">
-                            {formatDate(appt.appointmentDate)} lúc {appt.appointmentTime}
-                          </td>
-                          <td className="p-3.5">
-                            <span
-                              className={`px-2.5 py-0.5 rounded-full font-bold border ${getStatusBadgeStyle(
-                                appt.status,
-                                appt
-                              )}`}
-                            >
-                              {getStatusLabel(appt.status, appt)}
-                            </span>
-                          </td>
-                          <td className="p-3.5 text-right">
-                            {appt.status === 'PENDING' && (
-                              <Button
-                                size="sm"
-                                onClick={() => {
-                                  setAssignAppt(appt);
-                                  setSelectedDoctorForAssign('');
-                                }}
-                              >
-                                Phân Bác Sĩ
-                              </Button>
-                            )}
-                            {appt.status === 'NEEDS_REASSIGNMENT' && (
-                              <Button
-                                size="sm"
-                                variant="danger"
-                                onClick={() => {
-                                  setReassignAppt(appt);
-                                  setReassignDoctorId('');
-                                  setReassignDate(appt.appointmentDate);
-                                  setReassignTime(appt.appointmentTime);
-                                }}
-                              >
-                                Đổi Bác Sĩ Gấp
-                              </Button>
-                            )}
+                      {filteredAppointments.length === 0 ? (
+                        <tr>
+                          <td colSpan={6} className="p-10 text-center text-slate-400 font-medium">
+                            Không tìm thấy lịch hẹn nào phù hợp với bộ lọc hiện tại.
                           </td>
                         </tr>
-                      ))}
+                      ) : (
+                        filteredAppointments.map((appt) => (
+                          <tr
+                            key={appt.id}
+                            onClick={() => handleOpenAppointmentDetail(appt)}
+                            title="Nhấp để xem thông tin chi tiết bệnh nhân, xử lý cuộc hẹn hoặc in phiếu khám"
+                            className="hover:bg-emerald-50/50 cursor-pointer transition-colors group"
+                          >
+                            <td className="p-3.5">
+                              <div className="font-bold text-slate-800 group-hover:text-emerald-700 transition-colors">
+                                {appt.patient?.fullName}
+                              </div>
+                              <div className="text-[11px] font-medium text-slate-500">
+                                {appt.patient?.phone}
+                                {appt.patient?.email && !appt.patient.email.startsWith('patient_')
+                                  ? ` • ${appt.patient.email}`
+                                  : ''}
+                              </div>
+                            </td>
+                            <td className="p-3.5 font-semibold text-slate-700">{appt.specialty?.name}</td>
+                            <td className="p-3.5 font-semibold text-slate-700">
+                              {appt.doctor ? (
+                                appt.doctor.user.fullName
+                              ) : (
+                                <span className="text-amber-600 font-bold">Chưa phân công (Tự động)</span>
+                              )}
+                            </td>
+                            <td className="p-3.5 font-semibold text-slate-800">
+                              {formatDate(appt.appointmentDate)} lúc {appt.appointmentTime}
+                            </td>
+                            <td className="p-3.5">
+                              <span
+                                className={`px-2.5 py-0.5 rounded-full font-bold border inline-block ${getStatusBadgeStyle(
+                                  appt.status,
+                                  appt
+                                )}`}
+                              >
+                                {getStatusLabel(appt.status, appt)}
+                              </span>
+                            </td>
+                            <td
+                              className="p-3.5 text-right"
+                              onClick={(e) => e.stopPropagation()}
+                            >
+                              <div className="inline-flex items-center justify-end gap-1.5">
+                                {appt.status === 'PENDING' && (
+                                  <Button
+                                    size="sm"
+                                    onClick={() => {
+                                      setAssignAppt(appt);
+                                      setSelectedDoctorForAssign('');
+                                    }}
+                                  >
+                                    Phân Bác Sĩ
+                                  </Button>
+                                )}
+
+                                {appt.status === 'NEEDS_REASSIGNMENT' && (
+                                  <Button
+                                    size="sm"
+                                    variant="danger"
+                                    onClick={() => {
+                                      setReassignAppt(appt);
+                                      setReassignDoctorId('');
+                                      setReassignDate(appt.appointmentDate);
+                                      setReassignTime(appt.appointmentTime);
+                                    }}
+                                  >
+                                    Đổi BS Gấp
+                                  </Button>
+                                )}
+
+                                {appt.status === 'CONFIRMED' && (
+                                  <button
+                                    type="button"
+                                    onClick={() => setPrintSlipAppt(appt)}
+                                    title="In phiếu tiếp đón khám bệnh cho bệnh nhân"
+                                    className="px-2.5 py-1.5 rounded-xl text-[11px] font-bold text-emerald-700 bg-emerald-50 hover:bg-emerald-600 hover:text-white border border-emerald-200 transition-colors inline-flex items-center gap-1 cursor-pointer"
+                                  >
+                                    <Printer className="w-3.5 h-3.5" />
+                                    <span>In Phiếu</span>
+                                  </button>
+                                )}
+
+                                <button
+                                  type="button"
+                                  onClick={() => handleOpenAppointmentDetail(appt)}
+                                  className="px-2.5 py-1.5 rounded-xl text-[11px] font-bold text-slate-700 bg-slate-100 hover:bg-slate-200 border border-slate-200 transition-colors inline-flex items-center gap-1 cursor-pointer"
+                                >
+                                  <FileText className="w-3.5 h-3.5 text-slate-500" />
+                                  <span>Chi Tiết</span>
+                                </button>
+                              </div>
+                            </td>
+                          </tr>
+                        ))
+                      )}
                     </tbody>
                   </table>
                 </div>
@@ -2082,6 +2270,553 @@ export default function AdminPortalPage() {
                 onClick={handleDeleteDoctorSubmit}
               >
                 Xác Nhận Xóa Bác Sĩ
+              </Button>
+            </div>
+          </div>
+        )}
+      </Dialog>
+
+      {/* APPOINTMENT DETAIL & RECEPTION COORDINATION MODAL */}
+      <Dialog
+        isOpen={!!selectedDetailAppt}
+        onClose={() => {
+          setSelectedDetailAppt(null);
+          setConfirmCancelInModal(false);
+        }}
+        title="Hồ Sơ Chi Tiết Cuộc Hẹn & Tiếp Đón Bệnh Nhân"
+        description="Xem thông tin bệnh nhân đã khai báo khi đặt lịch, điều phối bác sĩ, xác nhận/hủy hẹn hoặc in phiếu khám."
+        maxWidth="2xl"
+      >
+        {selectedDetailAppt && (
+          <div className="space-y-5 pt-1">
+            {/* TOP META & STATUS BAR */}
+            <div className="flex flex-wrap items-center justify-between gap-3 p-3.5 bg-slate-50 rounded-2xl border border-slate-200">
+              <div className="flex flex-wrap items-center gap-2 text-xs">
+                <span className="font-extrabold text-emerald-800 bg-emerald-100/80 border border-emerald-300 px-2.5 py-1 rounded-lg">
+                  MÃ HẸN: PK-{selectedDetailAppt.id.substring(0, 8).toUpperCase()}
+                </span>
+                <span className="text-slate-500 font-medium">
+                  • Hình thức:{' '}
+                  <strong className="text-slate-700">
+                    {selectedDetailAppt.bookingType === 'AUTO_ASSIGN'
+                      ? 'Hệ thống tự động xếp'
+                      : 'Bệnh nhân tự chọn bác sĩ'}
+                  </strong>
+                </span>
+              </div>
+
+              <span
+                className={`px-3 py-1 rounded-full text-xs font-bold border ${getStatusBadgeStyle(
+                  selectedDetailAppt.status,
+                  selectedDetailAppt
+                )}`}
+              >
+                {getStatusLabel(selectedDetailAppt.status, selectedDetailAppt)}
+              </span>
+            </div>
+
+            {/* SECTION 1: PATIENT PERSONAL INFO */}
+            <div className="p-4 sm:p-5 rounded-2xl border-2 border-emerald-100 bg-gradient-to-br from-emerald-50/40 via-white to-slate-50/60 space-y-4">
+              <div className="flex items-center justify-between border-b border-emerald-100 pb-2.5">
+                <h4 className="text-xs font-extrabold uppercase tracking-wider text-emerald-800 flex items-center gap-1.5">
+                  <User className="w-4 h-4 text-emerald-600" />
+                  1. Thông Tin Cá Nhân Bệnh Nhân (Khai Báo Khi Đặt Lịch)
+                </h4>
+                {selectedDetailAppt.createdAt && (
+                  <span className="text-[11px] text-slate-500 font-medium">
+                    Đặt ngày: {formatDate(selectedDetailAppt.createdAt)}
+                  </span>
+                )}
+              </div>
+
+              <div className="flex flex-col sm:flex-row items-start sm:items-center gap-4">
+                <img
+                  src={selectedDetailAppt.patient?.avatarUrl || '/images/default-avatar.svg'}
+                  alt={selectedDetailAppt.patient?.fullName || 'Bệnh nhân'}
+                  className="w-16 h-16 rounded-2xl object-cover border-2 border-emerald-300 bg-white shadow-xs shrink-0"
+                />
+
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 flex-1 w-full text-xs">
+                  <div className="bg-white p-3 rounded-xl border border-slate-200/80">
+                    <p className="text-[10px] font-bold text-slate-400 uppercase">Họ và Tên Bệnh Nhân</p>
+                    <p className="text-sm font-extrabold text-slate-900 mt-0.5">
+                      {selectedDetailAppt.patient?.fullName || 'Chưa cập nhật'}
+                    </p>
+                  </div>
+
+                  <div className="bg-white p-3 rounded-xl border border-slate-200/80 flex items-center justify-between gap-2">
+                    <div>
+                      <p className="text-[10px] font-bold text-slate-400 uppercase">Số Điện Thoại Liên Hệ</p>
+                      <a
+                        href={`tel:${selectedDetailAppt.patient?.phone || ''}`}
+                        className="text-sm font-extrabold text-emerald-700 hover:underline mt-0.5 inline-flex items-center gap-1"
+                      >
+                        <Phone className="w-3.5 h-3.5" />
+                        {selectedDetailAppt.patient?.phone || 'Chưa cập nhật'}
+                      </a>
+                    </div>
+                    {selectedDetailAppt.patient?.phone && (
+                      <button
+                        type="button"
+                        onClick={() => {
+                          navigator.clipboard?.writeText(selectedDetailAppt.patient?.phone || '');
+                          toast.success('Đã sao chép số điện thoại bệnh nhân');
+                        }}
+                        title="Sao chép SĐT"
+                        className="p-1.5 rounded-lg bg-slate-100 hover:bg-emerald-100 text-slate-600 hover:text-emerald-700 transition-colors cursor-pointer"
+                      >
+                        <Copy className="w-3.5 h-3.5" />
+                      </button>
+                    )}
+                  </div>
+
+                  <div className="bg-white p-3 rounded-xl border border-slate-200/80 sm:col-span-2">
+                    <p className="text-[10px] font-bold text-slate-400 uppercase">Địa Chỉ Email</p>
+                    <p className="text-xs font-semibold text-slate-700 mt-0.5 flex items-center gap-1.5">
+                      <Mail className="w-3.5 h-3.5 text-slate-400" />
+                      {selectedDetailAppt.patient?.email &&
+                      !selectedDetailAppt.patient.email.startsWith('patient_')
+                        ? selectedDetailAppt.patient.email
+                        : 'Không khai báo email cá nhân (Khách đặt nhanh bằng SĐT)'}
+                    </p>
+                  </div>
+                </div>
+              </div>
+
+              {/* INITIAL SYMPTOMS / NOTES */}
+              <div className="bg-amber-50/70 border border-amber-200/90 rounded-xl p-3.5 space-y-1">
+                <p className="text-[11px] font-bold text-amber-900 uppercase tracking-wide flex items-center gap-1.5">
+                  <FileText className="w-3.5 h-3.5 text-amber-600" />
+                  Triệu Chứng / Ghi Chú Ban Đầu Của Bệnh Nhân:
+                </p>
+                <p className="text-xs sm:text-sm text-slate-800 font-medium leading-relaxed">
+                  {selectedDetailAppt.patientNotes
+                    ? `"${selectedDetailAppt.patientNotes}"`
+                    : 'Bệnh nhân không ghi chú triệu chứng cụ thể khi đặt lịch.'}
+                </p>
+              </div>
+            </div>
+
+            {/* SECTION 2: SPECIALTY, DOCTOR & COORDINATION CONTROLS */}
+            <div className="p-4 sm:p-5 rounded-2xl border border-slate-200 bg-white space-y-4">
+              <h4 className="text-xs font-extrabold uppercase tracking-wider text-slate-700 flex items-center gap-1.5 border-b border-slate-100 pb-2.5">
+                <Stethoscope className="w-4 h-4 text-[#4fc3a1]" />
+                2. Thông Tin Chuyên Khoa & Điều Phối Lịch Khám
+              </h4>
+
+              <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 text-xs">
+                <div className="p-3 rounded-xl bg-slate-50 border border-slate-200/70">
+                  <p className="text-[10px] font-bold text-slate-400 uppercase">Chuyên Khoa Khám</p>
+                  <p className="font-bold text-slate-900 text-sm mt-0.5">
+                    {selectedDetailAppt.specialty?.name}
+                  </p>
+                </div>
+
+                <div className="p-3 rounded-xl bg-slate-50 border border-slate-200/70">
+                  <p className="text-[10px] font-bold text-slate-400 uppercase">Ngày & Giờ Hẹn</p>
+                  <p className="font-bold text-slate-900 text-sm mt-0.5">
+                    {formatDate(selectedDetailAppt.appointmentDate)} • {selectedDetailAppt.appointmentTime}
+                  </p>
+                </div>
+
+                <div className="p-3 rounded-xl bg-slate-50 border border-slate-200/70">
+                  <p className="text-[10px] font-bold text-slate-400 uppercase">Phí Khám Dự Kiến</p>
+                  <p className="font-extrabold text-emerald-700 text-sm mt-0.5">
+                    {selectedDetailAppt.doctor
+                      ? formatCurrency(selectedDetailAppt.doctor.consultationFee)
+                      : 'Theo bác sĩ phân công'}
+                  </p>
+                </div>
+              </div>
+
+              {/* COORDINATION CONTROLS (IF NOT COMPLETED) */}
+              {selectedDetailAppt.status !== 'COMPLETED' && (
+                <div className="pt-2 border-t border-slate-100 space-y-3.5">
+                  <p className="text-xs font-bold text-slate-700">
+                    Điều phối Bác sĩ phụ trách / Thay đổi khung giờ hẹn:
+                  </p>
+
+                  <div className="grid grid-cols-1 sm:grid-cols-12 gap-3 items-end">
+                    <div className="sm:col-span-6">
+                      <Select
+                        label="Bác Sĩ Phụ Trách (Cùng Chuyên Khoa)"
+                        value={detailDoctorId}
+                        onChange={(e) => setDetailDoctorId(e.target.value)}
+                      >
+                        <option value="">-- Chọn bác sĩ phụ trách --</option>
+                        {doctors
+                          .filter((d) => d.specialtyId === selectedDetailAppt.specialtyId)
+                          .map((doc) => (
+                            <option key={doc.id} value={doc.id}>
+                              {doc.user.fullName} ({doc.degree} - {formatCurrency(doc.consultationFee)})
+                            </option>
+                          ))}
+                      </Select>
+                    </div>
+
+                    <div className="sm:col-span-3">
+                      <Input
+                        type="date"
+                        label="Ngày Khám"
+                        value={detailDate}
+                        onChange={(e) => setDetailDate(e.target.value)}
+                      />
+                    </div>
+
+                    <div className="sm:col-span-3">
+                      <Select
+                        label="Khung Giờ"
+                        value={detailTime}
+                        onChange={(e) => setDetailTime(e.target.value)}
+                      >
+                        {!ALL_STANDARD_SLOTS.includes(detailTime) && detailTime && (
+                          <option value={detailTime}>{detailTime}</option>
+                        )}
+                        {ALL_STANDARD_SLOTS.map((slot) => (
+                          <option key={slot} value={slot}>
+                            {slot}
+                          </option>
+                        ))}
+                      </Select>
+                    </div>
+                  </div>
+
+                  {/* QUICK ACTION BUTTONS */}
+                  <div className="flex flex-wrap items-center justify-between gap-2 pt-2">
+                    <div className="flex flex-wrap items-center gap-2">
+                      <Button
+                        size="sm"
+                        isLoading={isUpdatingDetail}
+                        onClick={handleSaveDetailCoordination}
+                        className="bg-[#10b981] hover:bg-emerald-600 font-bold"
+                      >
+                        <ClipboardCheck className="w-4 h-4 mr-1.5" />
+                        {selectedDetailAppt.doctorId
+                          ? 'Cập Nhật Phân Công & Xác Nhận'
+                          : 'Phân Bác Sĩ & Xác Nhận Khám'}
+                      </Button>
+
+                      {selectedDetailAppt.status !== 'CONFIRMED' && selectedDetailAppt.doctorId && (
+                        <Button
+                          size="sm"
+                          variant="outline"
+                          isLoading={isUpdatingDetail}
+                          onClick={() => handleQuickStatusUpdate(selectedDetailAppt, 'CONFIRMED')}
+                          className="border-emerald-300 text-emerald-800 hover:bg-emerald-50 font-bold"
+                        >
+                          <CheckCircle2 className="w-4 h-4 mr-1.5 text-emerald-600" />
+                          Xác Nhận Lịch Khám
+                        </Button>
+                      )}
+
+                      {selectedDetailAppt.status === 'CANCELLED' && !selectedDetailAppt.doctorId && (
+                        <Button
+                          size="sm"
+                          variant="outline"
+                          isLoading={isUpdatingDetail}
+                          onClick={() => handleQuickStatusUpdate(selectedDetailAppt, 'PENDING')}
+                          className="border-amber-300 text-amber-800 hover:bg-amber-50 font-bold"
+                        >
+                          <RefreshCw className="w-4 h-4 mr-1.5" />
+                          Khôi Phục Lịch Chờ
+                        </Button>
+                      )}
+                    </div>
+
+                    {selectedDetailAppt.status !== 'CANCELLED' && !confirmCancelInModal && (
+                      <Button
+                        size="sm"
+                        variant="outline"
+                        onClick={() => setConfirmCancelInModal(true)}
+                        className="border-rose-200 text-rose-600 hover:bg-rose-50 font-bold"
+                      >
+                        <XCircle className="w-4 h-4 mr-1.5" />
+                        Hủy Lịch Hẹn
+                      </Button>
+                    )}
+                  </div>
+
+                  {/* INLINE CANCEL CONFIRMATION */}
+                  {confirmCancelInModal && (
+                    <div className="p-3.5 bg-rose-50 border border-rose-200 rounded-xl flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                      <div className="text-xs text-rose-900">
+                        <strong className="font-bold">Xác nhận hủy lịch hẹn?</strong> Trạng thái sẽ chuyển sang{' '}
+                        <span className="underline">Đã hủy</span> và giải phóng khung giờ khám của bác sĩ.
+                      </div>
+                      <div className="flex items-center gap-2 shrink-0">
+                        <Button
+                          size="sm"
+                          variant="outline"
+                          onClick={() => setConfirmCancelInModal(false)}
+                        >
+                          Không
+                        </Button>
+                        <Button
+                          size="sm"
+                          variant="danger"
+                          isLoading={isUpdatingDetail}
+                          onClick={() => handleQuickStatusUpdate(selectedDetailAppt, 'CANCELLED')}
+                        >
+                          Xác Nhận Hủy Lịch
+                        </Button>
+                      </div>
+                    </div>
+                  )}
+                </div>
+              )}
+            </div>
+
+            {/* SECTION 3: COMPLETED MEDICAL RECORD SUMMARY (IF AVAILABLE) */}
+            {selectedDetailAppt.status === 'COMPLETED' && selectedDetailAppt.medicalRecord && (
+              <div className="p-4 sm:p-5 rounded-2xl border-2 border-blue-100 bg-blue-50/40 space-y-3 text-xs">
+                <h4 className="font-extrabold uppercase tracking-wider text-blue-900 flex items-center gap-1.5">
+                  <CheckCircle2 className="w-4 h-4 text-blue-600" />
+                  3. Kết Quả Khám Lâm Sàng & Đơn Thuốc Đã Cấp
+                </h4>
+                <div className="bg-white p-3.5 rounded-xl border border-blue-100 space-y-1.5">
+                  <p>
+                    <strong className="text-slate-700">Chẩn đoán y khoa:</strong>{' '}
+                    <span className="font-bold text-slate-900">
+                      {selectedDetailAppt.medicalRecord.diagnosis}
+                    </span>
+                  </p>
+                  <p>
+                    <strong className="text-slate-700">Triệu chứng ghi nhận:</strong>{' '}
+                    {selectedDetailAppt.medicalRecord.symptoms}
+                  </p>
+                  {selectedDetailAppt.medicalRecord.notes && (
+                    <p>
+                      <strong className="text-slate-700">Lời dặn của bác sĩ:</strong>{' '}
+                      {selectedDetailAppt.medicalRecord.notes}
+                    </p>
+                  )}
+                </div>
+                {selectedDetailAppt.medicalRecord.prescriptions?.length > 0 && (
+                  <div className="flex flex-wrap gap-1.5">
+                    {selectedDetailAppt.medicalRecord.prescriptions.map((rx, idx) => (
+                      <span
+                        key={idx}
+                        className="inline-flex items-center gap-1 bg-white text-emerald-800 border border-emerald-200 px-2.5 py-1 rounded-lg font-semibold"
+                      >
+                        <Pill className="w-3 h-3 text-emerald-600" />
+                        {rx.medicineName} ({rx.dosage})
+                      </span>
+                    ))}
+                  </div>
+                )}
+              </div>
+            )}
+
+            {/* MODAL FOOTER: PRINT CHECK-IN SLIP & CLOSE */}
+            <div className="flex flex-col sm:flex-row items-center justify-between gap-3 pt-3 border-t border-slate-100">
+              <div className="text-[11px] text-slate-500">
+                Khi bệnh nhân đến quầy Lễ tân, hãy kiểm tra SĐT và in phiếu tiếp đón để hướng dẫn vào buồng khám.
+              </div>
+              <div className="flex items-center gap-2.5 w-full sm:w-auto justify-end shrink-0">
+                <Button
+                  variant="outline"
+                  onClick={() => {
+                    setSelectedDetailAppt(null);
+                    setConfirmCancelInModal(false);
+                  }}
+                >
+                  Đóng
+                </Button>
+
+                {selectedDetailAppt.status !== 'CANCELLED' && (
+                  <Button
+                    onClick={() => setPrintSlipAppt(selectedDetailAppt)}
+                    className="bg-sky-700 hover:bg-sky-800 text-white font-bold shadow-md"
+                  >
+                    <Printer className="w-4 h-4 mr-1.5" />
+                    In Phiếu Tiếp Đón Khám
+                  </Button>
+                )}
+              </div>
+            </div>
+          </div>
+        )}
+      </Dialog>
+
+      {/* PRINTABLE PATIENT CHECK-IN SLIP MODAL */}
+      <Dialog
+        isOpen={!!printSlipAppt}
+        onClose={() => setPrintSlipAppt(null)}
+        title="Xem Trước Phiếu Tiếp Đón & Xác Nhận Khám Bệnh"
+        description="Phiếu in trao cho bệnh nhân tại quầy Lễ tân khi đến xác nhận lịch khám tại phòng khám."
+        maxWidth="2xl"
+      >
+        {printSlipAppt && (
+          <div className="space-y-5">
+            {/* PRINTABLE PAPER SHEET */}
+            <div
+              id="printable-checkin-slip"
+              className="bg-white border-2 border-slate-300 rounded-2xl p-6 sm:p-8 text-slate-900 space-y-6 shadow-xs"
+            >
+              {/* CLINIC HEADER */}
+              <div className="flex items-start justify-between border-b-2 border-slate-800 pb-4 gap-4">
+                <div className="space-y-1">
+                  <div className="flex items-center gap-2">
+                    <div className="w-8 h-8 rounded-lg bg-[#10b981] text-white flex items-center justify-center font-bold">
+                      <HeartPulse className="w-5 h-5" />
+                    </div>
+                    <div>
+                      <h2 className="text-base sm:text-lg font-black uppercase tracking-tight text-slate-900">
+                        PHÒNG KHÁM ĐA KHOA CAREPLUS+
+                      </h2>
+                      <p className="text-[11px] font-semibold text-emerald-700">
+                        Hệ Thống Tiếp Đón & Khám Chữa Bệnh Chất Lượng Cao
+                      </p>
+                    </div>
+                  </div>
+                  <p className="text-[11px] text-slate-600 pt-1">
+                    Địa chỉ: Số 123 Đường Y Học, Tòa nhà CarePlus+, Phường Hoàng Mai, TP. Hà Nội
+                  </p>
+                  <p className="text-[11px] text-slate-600">
+                    Hotline: <strong>090-123-4567</strong> • Website: careplus.vn
+                  </p>
+                </div>
+
+                <div className="text-right shrink-0 space-y-1">
+                  <div className="inline-block bg-slate-900 text-white font-black text-xs px-3 py-1 rounded-md tracking-wider">
+                    MÃ PHIẾU: PK-{printSlipAppt.id.substring(0, 8).toUpperCase()}
+                  </div>
+                  <p className="text-[11px] text-slate-600">
+                    Ngày in: {new Date().toLocaleDateString('vi-VN')} •{' '}
+                    {new Date().toLocaleTimeString('vi-VN', { hour: '2-digit', minute: '2-digit' })}
+                  </p>
+                  <p className="text-[11px] font-bold text-emerald-700 uppercase">
+                    ✓ Đã Xác Nhận Tiếp Đón
+                  </p>
+                </div>
+              </div>
+
+              {/* SLIP TITLE */}
+              <div className="text-center space-y-1 py-1">
+                <h1 className="text-xl sm:text-2xl font-black uppercase tracking-wide text-slate-900">
+                  PHIẾU TIẾP ĐÓN & XÁC NHẬN KHÁM BỆNH
+                </h1>
+                <p className="text-xs text-slate-500 italic">
+                  (Bệnh nhân vui lòng cầm phiếu này di chuyển tới buồng khám chuyên khoa)
+                </p>
+              </div>
+
+              {/* CLINIC ROOM & SCHEDULE HIGHLIGHT BOX */}
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 bg-emerald-50/70 border-2 border-emerald-600/40 rounded-2xl p-4 text-xs">
+                <div className="space-y-1.5">
+                  <p className="text-[10px] font-bold uppercase text-slate-500">Chuyên Khoa Tiếp Nhận</p>
+                  <p className="text-base font-black text-emerald-900">
+                    {printSlipAppt.specialty?.name}
+                  </p>
+                  <p className="text-slate-700">
+                    <strong>Bác sĩ phụ trách:</strong>{' '}
+                    {printSlipAppt.doctor
+                      ? `${printSlipAppt.doctor.user.fullName} (${printSlipAppt.doctor.degree})`
+                      : 'Bác sĩ trực chuyên khoa'}
+                  </p>
+                </div>
+
+                <div className="space-y-1.5 sm:border-l sm:border-emerald-200 sm:pl-4">
+                  <p className="text-[10px] font-bold uppercase text-slate-500">Thời Gian Khám Hẹn</p>
+                  <p className="text-base font-black text-slate-900">
+                    {printSlipAppt.appointmentTime} — {formatDate(printSlipAppt.appointmentDate)}
+                  </p>
+                  <p className="text-slate-700">
+                    <strong>Phí khám lâm sàng:</strong>{' '}
+                    <span className="font-bold text-emerald-800">
+                      {printSlipAppt.doctor
+                        ? formatCurrency(printSlipAppt.doctor.consultationFee)
+                        : 'Theo bảng giá niêm yết'}
+                    </span>
+                  </p>
+                </div>
+              </div>
+
+              {/* PATIENT PERSONAL INFORMATION TABLE */}
+              <div className="space-y-2.5 text-xs">
+                <h3 className="font-extrabold uppercase tracking-wider text-slate-800 text-xs border-b border-slate-200 pb-1">
+                  I. Thông Tin Hành Chính Bệnh Nhân
+                </h3>
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-y-2 gap-x-6 pt-1">
+                  <p>
+                    <span className="text-slate-500">Họ và tên người bệnh:</span>{' '}
+                    <strong className="text-sm font-extrabold text-slate-900 uppercase">
+                      {printSlipAppt.patient?.fullName}
+                    </strong>
+                  </p>
+                  <p>
+                    <span className="text-slate-500">Số điện thoại:</span>{' '}
+                    <strong className="text-sm font-bold text-slate-900">
+                      {printSlipAppt.patient?.phone}
+                    </strong>
+                  </p>
+                  <p>
+                    <span className="text-slate-500">Địa chỉ Email:</span>{' '}
+                    <strong className="font-semibold text-slate-800">
+                      {printSlipAppt.patient?.email &&
+                      !printSlipAppt.patient.email.startsWith('patient_')
+                        ? printSlipAppt.patient.email
+                        : 'Không đăng ký'}
+                    </strong>
+                  </p>
+                  <p>
+                    <span className="text-slate-500">Hình thức đăng ký:</span>{' '}
+                    <strong className="font-semibold text-slate-800">
+                      Đặt lịch khám trực tuyến
+                    </strong>
+                  </p>
+                </div>
+              </div>
+
+              {/* INITIAL SYMPTOMS */}
+              <div className="space-y-2 text-xs">
+                <h3 className="font-extrabold uppercase tracking-wider text-slate-800 text-xs border-b border-slate-200 pb-1">
+                  II. Triệu Chứng / Yêu Cầu Khám Ban Đầu
+                </h3>
+                <div className="p-3 rounded-xl bg-slate-50 border border-slate-200 text-slate-800 min-h-[48px]">
+                  {printSlipAppt.patientNotes ||
+                    'Khám kiểm tra sức khỏe chuyên khoa và tư vấn theo lịch hẹn.'}
+                </div>
+              </div>
+
+              {/* PATIENT INSTRUCTIONS */}
+              <div className="bg-slate-50 border border-slate-200 rounded-xl p-3.5 text-[11px] text-slate-700 space-y-1">
+                <p className="font-bold text-slate-900 uppercase">Hướng dẫn dành cho Bệnh nhân:</p>
+                <p>1. Vui lòng nộp phiếu này tại cửa buồng khám thuộc <strong>{printSlipAppt.specialty?.name}</strong> và ngồi chờ gọi tên.</p>
+                <p>2. Sau khi khám xong, kết quả chẩn đoán & đơn thuốc điện tử có thể tra cứu trực tuyến bằng SĐT <strong>{printSlipAppt.patient?.phone}</strong>.</p>
+              </div>
+
+              {/* SIGNATURE ROW */}
+              <div className="grid grid-cols-2 gap-6 pt-4 text-center text-xs">
+                <div className="space-y-12">
+                  <div>
+                    <p className="font-bold uppercase text-slate-800">Người Bệnh</p>
+                    <p className="text-[11px] text-slate-500 italic">(Ký và ghi rõ họ tên)</p>
+                  </div>
+                  <p className="font-semibold text-slate-800">{printSlipAppt.patient?.fullName}</p>
+                </div>
+
+                <div className="space-y-12">
+                  <div>
+                    <p className="font-bold uppercase text-slate-800">Nhân Viên Lễ Tân Tiếp Đón</p>
+                    <p className="text-[11px] text-slate-500 italic">(Ký xác nhận tiếp đón)</p>
+                  </div>
+                  <p className="font-semibold text-slate-800">{user?.fullName || 'Quầy Lễ Tân CarePlus+'}</p>
+                </div>
+              </div>
+            </div>
+
+            {/* PRINT MODAL FOOTER ACTIONS */}
+            <div className="flex items-center justify-end gap-3 pt-2 no-print">
+              <Button variant="outline" onClick={() => setPrintSlipAppt(null)}>
+                Đóng Xem Trước
+              </Button>
+              <Button
+                onClick={() => window.print()}
+                className="bg-[#10b981] hover:bg-emerald-600 font-bold px-6 shadow-md"
+              >
+                <Printer className="w-4 h-4 mr-2" />
+                In Phiếu Ngay / Lưu PDF
               </Button>
             </div>
           </div>

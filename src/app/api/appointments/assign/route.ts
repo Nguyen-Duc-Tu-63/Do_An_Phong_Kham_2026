@@ -30,7 +30,7 @@ export async function POST(request: Request) {
 
     if (conflict) {
       return NextResponse.json(
-        { error: 'Selected doctor already has an appointment at this time slot.' },
+        { error: 'Bác sĩ này đã có lịch hẹn khác vào khung giờ này. Vui lòng chọn bác sĩ khác.' },
         { status: 409 }
       );
     }

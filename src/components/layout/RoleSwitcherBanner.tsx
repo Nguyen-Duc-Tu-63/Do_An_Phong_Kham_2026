@@ -1,11 +1,13 @@
 'use client';
 
 import React, { useState, useEffect } from 'react';
+import { usePathname } from 'next/navigation';
 import { UserRole } from '@/types';
 import { Shield, User, Stethoscope, Sparkles, UserX } from 'lucide-react';
 import { toast } from 'sonner';
 
 export function RoleSwitcherBanner() {
+  const pathname = usePathname();
   const [currentRole, setCurrentRole] = useState<UserRole | null>(null);
   const [userName, setUserName] = useState<string>('');
 
@@ -27,7 +29,7 @@ export function RoleSwitcherBanner() {
 
   useEffect(() => {
     fetchSession();
-  }, []);
+  }, [pathname]);
 
   const handleSwitchRole = async (targetRole: UserRole | 'GUEST') => {
     try {

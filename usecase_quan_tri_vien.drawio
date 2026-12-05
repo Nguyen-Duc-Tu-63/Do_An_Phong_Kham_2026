@@ -1,0 +1,76 @@
+<mxfile host="app.diagrams.net" agent="Antigravity">
+  <diagram id="careplus-uc-admin" name="UseCase Quản Trị Viên">
+    <mxGraphModel dx="938" dy="676" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1120" pageHeight="720" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="frame_admin" parent="1" style="shape=umlFrame;whiteSpace=wrap;html=1;pointerEvents=0;width=230;height=30;strokeColor=#000000;fillColor=#ffffff;fontColor=#000000;fontStyle=1;fontSize=13;" value="Phân hệ Quản trị viên / Lễ tân" vertex="1">
+          <mxGeometry height="635" width="810" x="210" y="35" as="geometry" />
+        </mxCell>
+        <mxCell id="actor_admin" parent="1" style="shape=umlActor;verticalLabelPosition=bottom;verticalAlign=top;html=1;outlineConnect=0;strokeColor=#000000;fillColor=#ffffff;fontColor=#000000;fontSize=13;" value="Quản trị viên / Lễ tân" vertex="1">
+          <mxGeometry height="70" width="35" x="75" y="335" as="geometry" />
+        </mxCell>
+        <mxCell id="uc_adm_lookup" parent="1" style="ellipse;whiteSpace=wrap;html=1;strokeColor=#000000;fillColor=#ffffff;fontColor=#000000;fontSize=12;" value="Tra cứu thông tin lịch hẹn" vertex="1">
+          <mxGeometry height="50" width="185" x="330" y="80" as="geometry" />
+        </mxCell>
+        <mxCell id="uc_adm_print" parent="1" style="ellipse;whiteSpace=wrap;html=1;strokeColor=#000000;fillColor=#ffffff;fontColor=#000000;fontSize=12;" value="In phiếu tiếp đón khám bệnh" vertex="1">
+          <mxGeometry height="50" width="185" x="605" y="100" as="geometry" />
+        </mxCell>
+        <mxCell id="uc_adm_appts" parent="1" style="ellipse;whiteSpace=wrap;html=1;strokeColor=#000000;fillColor=#ffffff;fontColor=#000000;fontSize=12;" value="Quản lý và điều phối lịch hẹn" vertex="1">
+          <mxGeometry height="54" width="195" x="280" y="180" as="geometry" />
+        </mxCell>
+        <mxCell id="uc_adm_stats" parent="1" style="ellipse;whiteSpace=wrap;html=1;strokeColor=#000000;fillColor=#ffffff;fontColor=#000000;fontSize=12;" value="Xem thống kê và biểu đồ báo cáo" vertex="1">
+          <mxGeometry height="54" width="195" x="280" y="280" as="geometry" />
+        </mxCell>
+        <mxCell id="uc_adm_reassign" parent="1" style="ellipse;whiteSpace=wrap;html=1;strokeColor=#000000;fillColor=#ffffff;fontColor=#000000;fontSize=12;" value="Xử lý đổi bác sĩ khẩn cấp" vertex="1">
+          <mxGeometry height="52" width="185" x="285" y="380" as="geometry" />
+        </mxCell>
+        <mxCell id="uc_adm_spec" parent="1" style="ellipse;whiteSpace=wrap;html=1;strokeColor=#000000;fillColor=#ffffff;fontColor=#000000;fontSize=12;" value="Quản lý chuyên khoa" vertex="1">
+          <mxGeometry height="50" width="175" x="290" y="480" as="geometry" />
+        </mxCell>
+        <mxCell id="uc_adm_doc" parent="1" style="ellipse;whiteSpace=wrap;html=1;strokeColor=#000000;fillColor=#ffffff;fontColor=#000000;fontSize=12;" value="Quản lý bác sĩ" vertex="1">
+          <mxGeometry height="50" width="170" x="295" y="580" as="geometry" />
+        </mxCell>
+        <mxCell id="uc_login" parent="1" style="ellipse;whiteSpace=wrap;html=1;strokeColor=#000000;fillColor=#ffffff;fontColor=#000000;fontSize=13;" value="Đăng nhập" vertex="1">
+          <mxGeometry height="54" width="135" x="715" y="380" as="geometry" />
+        </mxCell>
+        <mxCell id="ea_1" edge="1" parent="1" source="actor_admin" style="endArrow=open;endFill=0;html=1;strokeColor=#000000;" target="uc_adm_appts">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="ea_2" edge="1" parent="1" source="actor_admin" style="endArrow=open;endFill=0;html=1;strokeColor=#000000;" target="uc_adm_stats">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="ea_3" edge="1" parent="1" source="actor_admin" style="endArrow=open;endFill=0;html=1;strokeColor=#000000;" target="uc_adm_reassign">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="ea_4" edge="1" parent="1" source="actor_admin" style="endArrow=open;endFill=0;html=1;strokeColor=#000000;" target="uc_adm_spec">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="ea_5" edge="1" parent="1" source="actor_admin" style="endArrow=open;endFill=0;html=1;strokeColor=#000000;" target="uc_adm_doc">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="ext_a1" edge="1" parent="1" source="uc_adm_lookup" style="endArrow=open;endFill=0;dashed=1;html=0;strokeColor=#000000;fontSize=10;labelBackgroundColor=#ffffff;" target="uc_adm_appts" value="&lt;&lt;extend&gt;&gt;">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="ext_a2" edge="1" parent="1" source="uc_adm_print" style="endArrow=open;endFill=0;dashed=1;html=0;strokeColor=#000000;fontSize=10;labelBackgroundColor=#ffffff;" target="uc_adm_lookup" value="&lt;&lt;extend&gt;&gt;">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="inc_a1" edge="1" parent="1" source="uc_adm_appts" style="endArrow=open;endFill=0;dashed=1;html=0;strokeColor=#000000;fontSize=10;labelBackgroundColor=#ffffff;" target="uc_login" value="&lt;&lt;include&gt;&gt;">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="inc_a2" edge="1" parent="1" source="uc_adm_stats" style="endArrow=open;endFill=0;dashed=1;html=0;strokeColor=#000000;fontSize=10;labelBackgroundColor=#ffffff;" target="uc_login" value="&lt;&lt;include&gt;&gt;">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="inc_a3" edge="1" parent="1" source="uc_adm_reassign" style="endArrow=open;endFill=0;dashed=1;html=0;strokeColor=#000000;fontSize=10;labelBackgroundColor=#ffffff;" target="uc_login" value="&lt;&lt;include&gt;&gt;">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="inc_a4" edge="1" parent="1" source="uc_adm_spec" style="endArrow=open;endFill=0;dashed=1;html=0;strokeColor=#000000;fontSize=10;labelBackgroundColor=#ffffff;" target="uc_login" value="&lt;&lt;include&gt;&gt;">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="inc_a5" edge="1" parent="1" source="uc_adm_doc" style="endArrow=open;endFill=0;dashed=1;html=0;strokeColor=#000000;fontSize=10;labelBackgroundColor=#ffffff;" target="uc_login" value="&lt;&lt;include&gt;&gt;">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

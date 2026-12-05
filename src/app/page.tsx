@@ -12,7 +12,6 @@ import {
   Award,
   ArrowRight,
   Sparkles,
-  PhoneCall,
   FileText,
   Layers,
   Users,
@@ -354,31 +353,6 @@ export default function HomePage() {
                 </div>
               );
             })}
-          </div>
-        </div>
-      </section>
-
-      {/* HOTLINE & CONTACT SECTION (ANCHOR SECTION: id="contact") */}
-      <section id="contact" className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 scroll-mt-24">
-        <div className="bg-gradient-to-br from-emerald-950 via-teal-900 to-slate-900 text-white rounded-3xl p-8 sm:p-12 relative overflow-hidden shadow-2xl flex flex-col md:flex-row items-center justify-between gap-8 border-2 border-emerald-700/50">
-          <div className="space-y-4 max-w-xl">
-            <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold bg-[#10b981]/30 text-emerald-300 border border-emerald-400/40">
-              📞 Tổng Đài Tư Vấn Trực Tuyến & Liên Hệ
-            </div>
-            <h2 className="text-3xl font-extrabold tracking-tight">
-              Bạn Cần Tư Vấn & Đặt Lịch Qua Điện Thoại?
-            </h2>
-            <p className="text-emerald-100 text-sm leading-relaxed">
-              Đội ngũ y tá và tư vấn viên của phòng khám CarePlus+ luôn sẵn sàng lắng nghe, hỗ trợ chọn bác sĩ và sắp xếp thời gian khám phù hợp nhất cho bạn.
-            </p>
-          </div>
-
-          <div className="bg-white text-slate-800 p-6 rounded-2xl shadow-xl w-full md:w-auto text-center md:text-left space-y-2 shrink-0 border-2 border-emerald-400">
-            <p className="text-xs font-bold text-slate-500 uppercase flex items-center gap-1">
-              <PhoneCall className="w-4 h-4 text-emerald-600" /> Hotline Đặt Lịch
-            </p>
-            <p className="text-3xl font-black text-emerald-600">090-123-4567</p>
-            <p className="text-xs font-medium text-slate-500">Giờ làm việc: 08:00 - 17:00 hàng ngày</p>
           </div>
         </div>
       </section>

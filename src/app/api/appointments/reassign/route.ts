@@ -32,7 +32,7 @@ export async function POST(request: Request) {
 
     if (conflict) {
       return NextResponse.json(
-        { error: 'Selected doctor is busy at this target time slot.' },
+        { error: 'Bác sĩ được chọn đã kín lịch vào khung giờ này. Vui lòng chọn bác sĩ hoặc khung giờ khác.' },
         { status: 409 }
       );
     }

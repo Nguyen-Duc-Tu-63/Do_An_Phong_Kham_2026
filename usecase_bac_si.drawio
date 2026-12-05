@@ -1,0 +1,78 @@
+<mxfile host="app.diagrams.net" modified="2026-12-06T00:37:00.000Z" agent="Antigravity" version="24.7.8" type="device">
+  <diagram id="careplus-uc-doctor" name="UseCase Bác Sĩ">
+    <mxGraphModel dx="1350" dy="760" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1060" pageHeight="620" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+
+        <!-- KHUNG PHÂN HỆ BÁC SĨ -->
+        <mxCell id="frame_doctor" value="Phân hệ Bác sĩ" style="shape=umlFrame;whiteSpace=wrap;html=1;pointerEvents=0;width=160;height=30;strokeColor=#000000;fillColor=#ffffff;fontColor=#000000;fontStyle=1;fontSize=13;" vertex="1" parent="1">
+          <mxGeometry x="210" y="40" width="740" height="530" as="geometry" />
+        </mxCell>
+
+        <!-- TÁC NHÂN BÁC SĨ -->
+        <mxCell id="actor_doctor" value="Bác sĩ" style="shape=umlActor;verticalLabelPosition=bottom;verticalAlign=top;html=1;outlineConnect=0;strokeColor=#000000;fillColor=#ffffff;fontColor=#000000;fontSize=13;" vertex="1" parent="1">
+          <mxGeometry x="75" y="270" width="35" height="70" as="geometry" />
+        </mxCell>
+
+        <!-- CÁC USE CASE CHÍNH CỦA BÁC SĨ -->
+        <mxCell id="uc_doc_queue" value="Quản lý hàng chờ và lịch hẹn khám" style="ellipse;whiteSpace=wrap;html=1;strokeColor=#000000;fillColor=#ffffff;fontColor=#000000;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="275" y="105" width="195" height="54" as="geometry" />
+        </mxCell>
+
+        <mxCell id="uc_doc_exam" value="Khám lâm sàng và lập hồ sơ bệnh án" style="ellipse;whiteSpace=wrap;html=1;strokeColor=#000000;fillColor=#ffffff;fontColor=#000000;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="275" y="225" width="200" height="56" as="geometry" />
+        </mxCell>
+
+        <mxCell id="uc_doc_rx" value="Kê đơn thuốc điện tử" style="ellipse;whiteSpace=wrap;html=1;strokeColor=#000000;fillColor=#ffffff;fontColor=#000000;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="285" y="345" width="175" height="52" as="geometry" />
+        </mxCell>
+
+        <mxCell id="uc_doc_busy" value="Báo bận đột xuất" style="ellipse;whiteSpace=wrap;html=1;strokeColor=#000000;fillColor=#ffffff;fontColor=#000000;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="295" y="460" width="165" height="50" as="geometry" />
+        </mxCell>
+
+        <!-- USE CASE ĐĂNG NHẬP & MỞ RỘNG -->
+        <mxCell id="uc_doc_filter" value="Lọc ca khám theo ngày / trạng thái" style="ellipse;whiteSpace=wrap;html=1;strokeColor=#000000;fillColor=#ffffff;fontColor=#000000;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="620" y="105" width="190" height="52" as="geometry" />
+        </mxCell>
+
+        <mxCell id="uc_login" value="Đăng nhập" style="ellipse;whiteSpace=wrap;html=1;strokeColor=#000000;fillColor=#ffffff;fontColor=#000000;fontSize=13;" vertex="1" parent="1">
+          <mxGeometry x="660" y="290" width="135" height="54" as="geometry" />
+        </mxCell>
+
+        <!-- ĐƯỜNG NỐI TỪ BÁC SĨ -->
+        <mxCell id="ed_1" style="endArrow=open;endFill=0;html=1;strokeColor=#000000;" edge="1" parent="1" source="actor_doctor" target="uc_doc_queue">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="ed_2" style="endArrow=open;endFill=0;html=1;strokeColor=#000000;" edge="1" parent="1" source="actor_doctor" target="uc_doc_exam">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="ed_3" style="endArrow=open;endFill=0;html=1;strokeColor=#000000;" edge="1" parent="1" source="actor_doctor" target="uc_doc_rx">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="ed_4" style="endArrow=open;endFill=0;html=1;strokeColor=#000000;" edge="1" parent="1" source="actor_doctor" target="uc_doc_busy">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <!-- QUAN HỆ <<include>> & <<extend>> -->
+        <mxCell id="ext_filter" value="&lt;&lt;extend&gt;&gt;" style="endArrow=open;endFill=0;dashed=1;html=0;strokeColor=#000000;fontSize=10;labelBackgroundColor=#ffffff;" edge="1" parent="1" source="uc_doc_filter" target="uc_doc_queue">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <mxCell id="inc_d1" value="&lt;&lt;include&gt;&gt;" style="endArrow=open;endFill=0;dashed=1;html=0;strokeColor=#000000;fontSize=10;labelBackgroundColor=#ffffff;" edge="1" parent="1" source="uc_doc_queue" target="uc_login">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="inc_d2" value="&lt;&lt;include&gt;&gt;" style="endArrow=open;endFill=0;dashed=1;html=0;strokeColor=#000000;fontSize=10;labelBackgroundColor=#ffffff;" edge="1" parent="1" source="uc_doc_exam" target="uc_login">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="inc_d3" value="&lt;&lt;include&gt;&gt;" style="endArrow=open;endFill=0;dashed=1;html=0;strokeColor=#000000;fontSize=10;labelBackgroundColor=#ffffff;" edge="1" parent="1" source="uc_doc_rx" target="uc_login">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="inc_d4" value="&lt;&lt;include&gt;&gt;" style="endArrow=open;endFill=0;dashed=1;html=0;strokeColor=#000000;fontSize=10;labelBackgroundColor=#ffffff;" edge="1" parent="1" source="uc_doc_busy" target="uc_login">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

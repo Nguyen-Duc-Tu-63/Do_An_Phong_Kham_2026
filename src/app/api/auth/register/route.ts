@@ -57,8 +57,14 @@ export async function POST(request: Request) {
       doctorId: null,
     };
 
+    const cookiePayload = {
+      id: newUser.id,
+      role: newUser.role,
+      doctorId: null,
+    };
+
     const response = NextResponse.json({ success: true, user: sessionData }, { status: 201 });
-    response.cookies.set(AUTH_COOKIE_NAME, JSON.stringify(sessionData), {
+    response.cookies.set(AUTH_COOKIE_NAME, JSON.stringify(cookiePayload), {
       httpOnly: true,
       path: '/',
       maxAge: 60 * 60 * 24 * 7,
