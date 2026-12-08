@@ -1,0 +1,332 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8" />
+<title>CHƯƠNG 3: XÂY DỰNG VÀ ĐÁNH GIÁ HỆ THỐNG - Copy thẳng vào Word</title>
+<style>
+  body {
+    font-family: "Times New Roman", Times, serif;
+    font-size: 13pt;
+    line-height: 1.4;
+    color: #000000;
+    max-width: 880px;
+    margin: 28px auto;
+    padding: 0 20px;
+    background: #ffffff;
+  }
+  .guide {
+    font-family: Arial, sans-serif;
+    font-size: 11pt;
+    background: #eff6ff;
+    border: 1px solid #93c5fd;
+    padding: 14px 18px;
+    border-radius: 8px;
+    margin-bottom: 28px;
+  }
+  h1 {
+    font-size: 16pt;
+    font-weight: bold;
+    text-transform: uppercase;
+    margin: 24px 0 16px 0;
+  }
+  h2 {
+    font-size: 14pt;
+    font-weight: bold;
+    margin: 22px 0 12px 0;
+  }
+  h3 {
+    font-size: 13pt;
+    font-weight: bold;
+    font-style: italic;
+    margin: 16px 0 10px 0;
+  }
+  p {
+    margin: 8px 0 12px 0;
+    text-align: justify;
+  }
+  ul {
+    margin: 6px 0 12px 24px;
+    padding: 0;
+    list-style-type: disc;
+  }
+  ul ul {
+    margin: 4px 0 8px 26px;
+    list-style-type: circle;
+  }
+  li {
+    margin-bottom: 6px;
+    text-align: justify;
+  }
+  .fig-wrap {
+    text-align: center;
+    margin: 18px 0 14px 0;
+  }
+  .fig-wrap img {
+    max-width: 100%;
+    width: 640px;
+    height: auto;
+    border: 1px solid #cbd5e1;
+  }
+  p.caption {
+    text-align: center;
+    font-style: italic;
+    margin: 6px 0 14px 0;
+    font-size: 13pt;
+  }
+  p.table-caption {
+    text-align: center;
+    font-style: italic;
+    margin: 18px 0 8px 0;
+    font-size: 13pt;
+  }
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-bottom: 18px;
+    font-family: "Times New Roman", Times, serif;
+    font-size: 13pt;
+  }
+  th, td {
+    border: 1px solid #000000;
+    padding: 6px 8px;
+    vertical-align: top;
+  }
+  th {
+    font-weight: bold;
+    text-align: center;
+  }
+  td.center {
+    text-align: center;
+  }
+</style>
+</head>
+<body>
+
+<div class="guide">
+  <strong>Hướng dẫn Copy 1 chạm toàn bộ Chương 3 (gồm cả 17 Hình ảnh giao diện + Times New Roman 13pt) vào Word:</strong><br/>
+  1. Mở file này trên trình duyệt <strong>Google Chrome</strong> hoặc <strong>Microsoft Edge</strong>.<br/>
+  2. Bôi đen từ dòng <strong>CHƯƠNG 3: XÂY DỰNG VÀ ĐÁNH GIÁ HỆ THỐNG</strong> xuống cuối trang, nhấn <strong>Ctrl + C</strong>.<br/>
+  3. Mở Microsoft Word và nhấn <strong>Ctrl + V</strong> — toàn bộ đề mục, danh sách, bảng kiểm thử và cả 17 hình chụp giao diện thực tế sẽ được chèn ngay ngắn vào Word!
+</div>
+
+<h1>CHƯƠNG 3: XÂY DỰNG VÀ ĐÁNH GIÁ HỆ THỐNG</h1>
+
+<h2>3.1 Quy trình xây dựng hệ thống</h2>
+
+<h3>3.1.1 Các phần mềm và thư viện để xây dựng hệ thống</h3>
+<ul>
+  <li>Cài đặt IDE để phát triển dự án: Visual Studio Code và các extensions:
+    <ul>
+      <li>ESLint: Kiểm tra cú pháp, phát hiện lỗi tiềm ẩn và chuẩn hóa mã nguồn JavaScript / TypeScript</li>
+      <li>Prettier: Định dạng mã nguồn tự động, đồng nhất quy tắc trình bày mã</li>
+      <li>Tailwind CSS IntelliSense: Hỗ trợ gợi ý tên lớp tiện ích và lập trình giao diện Tailwind CSS</li>
+      <li>Prisma: Hỗ trợ tô sáng cú pháp, gợi ý kiểu dữ liệu và kiểm tra lược đồ cơ sở dữ liệu</li>
+    </ul>
+  </li>
+  <li>Cài đặt NodeJS và npm: làm môi trường thực thi và quản lý các gói thư viện liên quan để phát triển dự án:
+    <ul>
+      <li>Front-end: next (Next.js 14 App Router), react, react-dom, tailwindcss, lucide-react, react-hook-form, zod, recharts, sonner, date-fns, clsx, tailwind-merge, ...</li>
+      <li>Back-end: Next.js API Route Handlers, @prisma/client, prisma, bcryptjs, cơ chế xác thực phiên HTTP-Only Cookie, ...</li>
+    </ul>
+  </li>
+  <li>Triển khai hệ quản trị cơ sở dữ liệu quan hệ SQLite kết hợp Prisma ORM và công cụ trực quan Prisma Studio phục vụ lưu trữ và quản lý dữ liệu hệ thống.</li>
+  <li>Sử dụng Git và Github để quản lý phiên bản mã nguồn cho dự án.</li>
+</ul>
+
+<h3>3.1.2 Khởi tạo dự án</h3>
+<p>Quy trình khởi tạo và thiết lập kiến trúc mã nguồn của hệ thống Quản lý và Đặt lịch Phòng khám Đa khoa CarePlus+ được triển khai qua các bước chuẩn hóa sau:</p>
+<ul>
+  <li><b>Bước 1 — Khởi tạo khung ứng dụng Next.js Full-stack:</b> Thực thi lệnh khởi tạo dự án <i>npx create-next-app@latest</i> tích hợp sẵn ngôn ngữ TypeScript, cơ chế định tuyến App Router và bộ khung thiết kế Tailwind CSS nhằm đồng nhất tầng giao diện người dùng (Front-end) và tầng xử lý dịch vụ máy chủ (Back-end API) trong một kiến trúc thống nhất.</li>
+  <li><b>Bước 2 — Thiết lập ORM và khởi tạo Cơ sở dữ liệu:</b> Cài đặt Prisma ORM, định nghĩa đầy đủ 8 bảng dữ liệu quan hệ (<i>User, Specialty, DoctorInfo, DoctorSchedule, Appointment, MedicalRecord, Prescription, Notification</i>) tại tệp <i>prisma/schema.prisma</i>. Sử dụng lệnh <i>npx prisma db push</i> để đồng bộ lược đồ xuống cơ sở dữ liệu SQLite và thực thi kịch bản <i>npx prisma db seed</i> để khởi tạo dữ liệu danh mục chuyên khoa, đội ngũ 32 bác sĩ cùng lịch trực mẫu.</li>
+  <li><b>Bước 3 — Tổ chức cấu trúc thư mục dự án theo mô-đun:</b>
+    <ul>
+      <li><i>prisma/</i>: Lưu trữ định nghĩa lược đồ CSDL (<i>schema.prisma</i>), kịch bản tạo dữ liệu mẫu (<i>seed.ts</i>) và tệp dữ liệu (<i>dev.db</i>).</li>
+      <li><i>public/images/</i>: Lưu trữ tài nguyên hình ảnh tĩnh gồm bộ ảnh chân dung bác sĩ chuyên khoa và biểu tượng mặc định.</li>
+      <li><i>src/app/</i>: Tổ chức các trang giao diện theo cơ chế App Router gồm Trang chủ, Đăng nhập (<i>/login</i>), Đăng ký (<i>/register</i>), Đặt lịch khám (<i>/book</i>), Cổng bệnh nhân (<i>/dashboard</i>), Bàn làm việc bác sĩ (<i>/doctor</i>) và Cổng quản trị / lễ tân (<i>/admin</i>).</li>
+      <li><i>src/app/api/</i>: Tập hợp các RESTful API xử lý xác thực tài khoản, đặt lịch khám, kiểm tra khung giờ trống, lập bệnh án và đơn thuốc, báo bận đột xuất, thống kê vận hành và tư vấn triệu chứng AI.</li>
+      <li><i>src/components/</i> và <i>src/lib/</i>: Chứa các thành phần giao diện dùng chung (<i>Navbar, Footer, AIChatBot, Modal, Tabs</i>) cùng các mô-đun kết nối Prisma, xác thực phiên người dùng.</li>
+    </ul>
+  </li>
+  <li><b>Bước 4 — Khởi chạy và kiểm thử tích hợp:</b> Chạy máy chủ phát triển thông qua lệnh <i>npm run dev</i> và kiểm thử liên thông nghiệp vụ giữa 3 nhóm tác nhân Bệnh nhân, Bác sĩ và Quản trị viên / Lễ tân.</li>
+</ul>
+
+<h2>3.2 Xây dựng giao diện</h2>
+<p>Hệ thống giao diện được thiết kế theo ngôn ngữ thị giác y khoa hiện đại với tông màu xanh ngọc lục bảo (<i>Emerald / Teal</i>) kết hợp nền sáng tạo sự an tâm, tin cậy và thân thiện với người bệnh. Toàn bộ các màn hình đều tương thích đa thiết bị (<i>Responsive Design</i>) trên cả máy tính và điện thoại thông minh.</p>
+
+<h3>3.2.1 Giao diện Trang chủ và Tra cứu thông tin phòng khám</h3>
+
+<div class="fig-wrap">
+  <img src="anh_giao_dien_chuong_3/01_trang_chu_hero.png" alt="Giao diện Trang chủ" />
+</div>
+<p class="caption">Hình 3.1 Giao diện Trang chủ hệ thống phòng khám đa khoa CarePlus+</p>
+<p><b>Mô tả giao diện và trải nghiệm người dùng:</b> Giao diện Trang chủ là điểm tiếp xúc đầu tiên khi người dùng truy cập vào hệ thống. Phía trên cùng là thanh điều hướng cố định (<i>Sticky Navbar</i>) bố trí rõ ràng logo phòng khám, các lối tắt chức năng (<i>Trang chủ, Chuyên khoa, Liên hệ, Đặt lịch khám, Theo dõi hồ sơ</i>) cùng cụm nút <i>Đăng nhập, Đăng ký</i> và <i>Đặt khám ngay</i>. Khu vực chính diện (<i>Hero Banner</i>) nổi bật với thông điệp trực quan, hai nút thao tác nhanh giúp người bệnh bắt đầu đặt lịch hoặc tra cứu hồ sơ ngay lập tức, kèm theo các chỉ số uy tín và nút nổi của Trợ lý Bác sĩ Ảo CareBot ở góc dưới bên phải màn hình.</p>
+
+<div class="fig-wrap">
+  <img src="anh_giao_dien_chuong_3/02_trang_chu_chuyen_khoa.png" alt="Giao diện Danh mục Chuyên khoa" />
+</div>
+<p class="caption">Hình 3.2 Giao diện khu vực Danh mục Chuyên khoa y tế nổi bật</p>
+<p><b>Mô tả giao diện và cách sử dụng:</b> Khu vực <i>Chuyên khoa y tế nổi bật</i> trình bày danh sách các chuyên khoa khám chữa bệnh dưới dạng lưới thẻ trực quan. Mỗi thẻ chuyên khoa được trang bị ảnh minh họa y tế riêng, biểu tượng chuyên ngành đặc trưng, số lượng bác sĩ đang trực thuộc và mô tả tóm tắt phạm vi điều trị. Khi người dùng nhấn nút <i>Đặt lịch khám khoa này</i> ngay trên thẻ, hệ thống tự động chuyển sang trang Đặt lịch và chọn sẵn chuyên khoa tương ứng, giúp tiết kiệm thao tác cho bệnh nhân.</p>
+
+<div class="fig-wrap">
+  <img src="anh_giao_dien_chuong_3/03_trang_chu_doi_ngu_bac_si.png" alt="Giao diện Đội ngũ Bác sĩ" />
+</div>
+<p class="caption">Hình 3.3 Giao diện khu vực Đội ngũ bác sĩ chuyên gia đầu ngành</p>
+<p><b>Mô tả giao diện và cách sử dụng:</b> Khu vực <i>Đội ngũ chuyên gia đầu ngành</i> cung cấp thông tin minh bạch về các bác sĩ tiêu biểu của phòng khám gồm: hình ảnh chân dung bác sĩ, học hàm/học vị (<i>TS.BS, BS.CKII, ThS.BS, BS.CKI</i>), chuyên khoa phụ trách, số năm kinh nghiệm công tác và mức chi phí khám niêm yết. Người bệnh có thể dễ dàng tham khảo năng lực chuyên môn và bấm nút <i>Đặt khám</i> ngay trên thẻ bác sĩ mình tin tưởng.</p>
+
+<div class="fig-wrap">
+  <img src="anh_giao_dien_chuong_3/03b_trang_chu_lien_he_ban_do.png" alt="Giao diện Liên hệ và Bản đồ" />
+</div>
+<p class="caption">Hình 3.4 Giao diện khu vực Thông tin liên hệ và Bản đồ vị trí phòng khám</p>
+<p><b>Mô tả giao diện và trải nghiệm người dùng:</b> Khu vực chân trang (<i>Footer</i>) được tổ chức gọn gàng theo bố cục 3 cột gồm: thông tin nhận diện phòng khám và liên kết nhanh, thông tin tổng đài tư vấn – địa chỉ – khung giờ làm việc trong tuần, cùng khung bản đồ Google Maps tương tác nhúng trực tiếp vị trí phòng khám (Hoàng Mai, Hà Nội) hỗ trợ người bệnh tra cứu lộ trình di chuyển thuận tiện.</p>
+
+<h3>3.2.2 Giao diện Đăng ký và Đăng nhập tài khoản</h3>
+
+<div class="fig-wrap">
+  <img src="anh_giao_dien_chuong_3/04_giao_dien_dang_ky.png" alt="Giao diện Đăng ký tài khoản" />
+</div>
+<p class="caption">Hình 3.5 Giao diện trang Đăng ký tài khoản dành cho Bệnh nhân</p>
+<p><b>Mô tả giao diện và cách sử dụng:</b> Giao diện Đăng ký tài khoản được thiết kế tối giản, lấy <b>Số điện thoại</b> làm định danh tài khoản chính phù hợp với thói quen sử dụng thực tế của bệnh nhân tại Việt Nam. Người dùng chỉ cần điền <i>Họ và tên, Số điện thoại (10 chữ số), Mật khẩu</i> và <i>Xác nhận mật khẩu</i>. Hệ thống kiểm tra hợp lệ dữ liệu ngay trên biểu mẫu, cảnh báo nếu số điện thoại đã tồn tại, sau đó mã hóa mật khẩu an toàn và tự động đăng nhập chuyển thẳng người dùng tới trang quản lý hồ sơ cá nhân.</p>
+
+<div class="fig-wrap">
+  <img src="anh_giao_dien_chuong_3/05_giao_dien_dang_nhap.png" alt="Giao diện Đăng nhập" />
+</div>
+<p class="caption">Hình 3.6 Giao diện trang Đăng nhập hệ thống hợp nhất</p>
+<p><b>Mô tả giao diện và cách sử dụng:</b> Trang Đăng nhập đóng vai trò cổng xác thực chung cho cả 3 vai trò <i>Bệnh nhân, Bác sĩ</i> và <i>Quản trị viên / Lễ tân</i>. Người dùng nhập <i>Số điện thoại</i> cùng <i>Mật khẩu</i> (hỗ trợ nút ẩn/hiện mật khẩu và chức năng khôi phục mật khẩu). Sau khi đối chiếu thông tin hợp lệ, hệ thống khởi tạo phiên đăng nhập bảo mật và tự động điều hướng thông minh về đúng phân hệ làm việc tương ứng với quyền hạn của người dùng.</p>
+
+<h3>3.2.3 Giao diện Đặt lịch khám bệnh trực tuyến 3 bước</h3>
+
+<div class="fig-wrap">
+  <img src="anh_giao_dien_chuong_3/06_dat_lich_kham_truc_tuyen.png" alt="Giao diện Đặt lịch khám trực tuyến" />
+</div>
+<p class="caption">Hình 3.7 Giao diện quy trình Đặt lịch khám bệnh trực tuyến 3 bước</p>
+<p><b>Mô tả giao diện và trải nghiệm người dùng:</b> Nhằm giúp mọi đối tượng bệnh nhân thao tác dễ dàng mà không bị choáng ngợp bởi nhiều trường thông tin cùng lúc, giao diện Đặt lịch khám (<i>/book</i>) được thiết kế theo mô hình thanh tiến trình 3 bước tuần tự:</p>
+<ul>
+  <li><b>Bước 1 (Chọn Khoa &amp; Bác sĩ):</b> Bệnh nhân chọn chuyên khoa cần khám và lựa chọn một trong hai hình thức linh hoạt: <i>Tự chọn bác sĩ cụ thể</i> hoặc <i>Để hệ thống tự động sắp xếp bác sĩ</i>.</li>
+  <li><b>Bước 2 (Chọn Ngày &amp; Giờ):</b> Khi chọn ngày khám, hệ thống tự động truy vấn lịch trực thực tế và khóa mờ các khung giờ đã có người đặt trước, chỉ cho phép chọn các khung giờ 30 phút còn trống nhằm ngăn chặn tuyệt đối tình trạng trùng lịch.</li>
+  <li><b>Bước 3 (Thông tin &amp; Xác nhận):</b> Hệ thống tự động điền sẵn thông tin hành chính đối với bệnh nhân đã đăng nhập; người bệnh chỉ cần nhập thêm mô tả triệu chứng ban đầu, kiểm tra tóm tắt phiếu hẹn và nhấn <i>Xác nhận đặt lịch</i>.</li>
+</ul>
+
+<h3>3.2.4 Giao diện Phân hệ Bệnh nhân (Quản lý lịch hẹn, Bệnh án &amp; Đơn thuốc)</h3>
+
+<div class="fig-wrap">
+  <img src="anh_giao_dien_chuong_3/07_benh_nhan_lich_hen.png" alt="Giao diện Bệnh nhân quản lý lịch hẹn" />
+</div>
+<p class="caption">Hình 3.8 Giao diện Cổng thông tin Bệnh nhân — Quản lý và theo dõi lịch hẹn khám</p>
+<p><b>Mô tả giao diện và cách sử dụng:</b> Tại cổng <i>Hồ sơ của tôi</i> (<i>/dashboard</i>), bệnh nhân theo dõi tập trung toàn bộ quá trình thăm khám của mình. Khung đầu trang tóm tắt thông tin cá nhân kèm số liệu thống kê tổng lượt khám, lịch hẹn sắp tới và số đơn thuốc điện tử đã lưu. Trong tab <i>Lịch hẹn khám</i>, từng phiếu hẹn hiển thị rõ huy hiệu trạng thái màu sắc trực quan (<i>Chờ xác nhận, Đã xác nhận, Đã hoàn thành, Đã hủy</i>), tên bác sĩ phụ trách và thời gian hẹn. Nếu có việc bận đột xuất, người bệnh có thể chủ động bấm nút <i>Hủy lịch hẹn</i> để hủy ca khám chưa diễn ra ngay trên giao diện.</p>
+
+<div class="fig-wrap">
+  <img src="anh_giao_dien_chuong_3/08_benh_nhan_don_thuoc_dien_tu.png" alt="Giao diện Đơn thuốc điện tử của Bệnh nhân" />
+</div>
+<p class="caption">Hình 3.9 Giao diện Bệnh nhân tra cứu Lịch sử chẩn đoán và Đơn thuốc điện tử</p>
+<p><b>Mô tả giao diện và trải nghiệm người dùng:</b> Tại hai tab <i>Lịch sử &amp; Chẩn đoán</i> và <i>Đơn thuốc điện tử</i>, người bệnh có thể tra cứu lại toàn bộ bệnh án từ các lần khám trước mọi lúc mọi nơi mà không sợ thất lạc sổ khám giấy. Mỗi thẻ kết quả hiển thị đầy đủ bác sĩ điều trị, ngày kê đơn, kết luận chẩn đoán bệnh lý, danh sách các loại thuốc kèm hàm lượng, liều dùng và lời dặn của bác sĩ. Người bệnh nhấn nút <i>In đơn thuốc PDF</i> để xuất phiếu đơn thuốc điện tử chuẩn định dạng A4 phục vụ mua thuốc hoặc đối chiếu khi tái khám.</p>
+
+<h3>3.2.5 Giao diện Phân hệ Bác sĩ (Hàng chờ khám, Kê đơn &amp; Báo bận đột xuất)</h3>
+
+<div class="fig-wrap">
+  <img src="anh_giao_dien_chuong_3/09_bac_si_hang_cho_kham.png" alt="Giao diện Bàn làm việc Bác sĩ" />
+</div>
+<p class="caption">Hình 3.10 Giao diện Bàn làm việc Bác sĩ và Danh sách hàng chờ bệnh nhân</p>
+<p><b>Mô tả giao diện và cách sử dụng:</b> Phân hệ Bác sĩ (<i>/doctor</i>) được thiết kế tập trung cao độ cho quy trình làm việc tại phòng khám. Phía trên hiển thị thông tin bác sĩ trực, 3 thẻ thống kê tiến độ ca khám trong ngày và nút chức năng màu đỏ <b>Báo đột xuất bận khám</b>. Trong trường hợp bác sĩ có lịch hội chẩn hoặc công tác khẩn cấp, thao tác báo bận sẽ tự động chuyển các lịch hẹn chờ trong khung thời gian đó sang trạng thái <i>Cần điều phối lại</i> và gửi cảnh báo tức thời tới bộ phận Lễ tân để bố trí bác sĩ thay thế. Bên dưới là danh sách hàng chờ bệnh nhân được sắp xếp theo đúng thứ tự khung giờ hẹn kèm ghi chú triệu chứng ban đầu của người bệnh.</p>
+
+<div class="fig-wrap">
+  <img src="anh_giao_dien_chuong_3/10_bac_si_kham_va_ke_don.png" alt="Giao diện Khám lâm sàng và Kê đơn thuốc" />
+</div>
+<p class="caption">Hình 3.11 Giao diện Biểu mẫu Khám lâm sàng, Chẩn đoán và Kê đơn thuốc điện tử</p>
+<p><b>Mô tả giao diện và trải nghiệm người dùng:</b> Khi tiếp nhận bệnh nhân vào khám, bác sĩ nhấn nút <i>Bắt đầu khám &amp; Kê đơn</i> để mở biểu mẫu bệnh án điện tử. Hệ thống tự động điền sẵn triệu chứng khai báo ban đầu để bác sĩ chỉnh sửa, bổ sung kết luận tại mục <i>Chẩn đoán y khoa</i> và <i>Lời khuyên bác sĩ &amp; chế độ sinh hoạt</i>. Ở khu vực <i>Đơn thuốc điện tử</i>, bác sĩ dễ dàng bấm nút <i>+ Thêm thuốc</i> để kê nhiều dòng thuốc liên tiếp với đầy đủ các trường <i>Tên thuốc, Hàm lượng, Cách dùng, Thời gian uống</i>. Khi nhấn <i>Hoàn thành khám &amp; Kê đơn</i>, toàn bộ bệnh án và đơn thuốc được lưu đồng bộ vào CSDL và chuyển ngay sang cổng tra cứu của bệnh nhân.</p>
+
+<h3>3.2.6 Giao diện Phân hệ Quản trị viên và Lễ tân</h3>
+
+<div class="fig-wrap">
+  <img src="anh_giao_dien_chuong_3/11_admin_thong_ke_tong_quan.png" alt="Giao diện Thống kê Quản trị viên" />
+</div>
+<p class="caption">Hình 3.12 Giao diện Bảng điều khiển Thống kê vận hành và Biểu đồ trực quan</p>
+<p><b>Mô tả giao diện và trải nghiệm người dùng:</b> Trang Quản trị và Lễ tân (<i>/admin</i>) đóng vai trò trung tâm điều hành toàn diện phòng khám. Hàng đầu tiên cung cấp 5 thẻ chỉ số KPI thời gian thực (<i>Lịch khám hôm nay, Đã khám xong, Chờ phân bác sĩ, Cần đổi bác sĩ gấp, Doanh thu khám</i>). Tab <i>Thống kê biểu đồ</i> trực quan hóa xu hướng đặt khám theo chuỗi 7 ngày / 14 ngày bằng biểu đồ vùng và phân tích tỷ trọng trạng thái ca khám bằng biểu đồ tròn, hỗ trợ người quản lý đánh giá chính xác hiệu quả vận hành.</p>
+
+<div class="fig-wrap">
+  <img src="anh_giao_dien_chuong_3/12_admin_dieu_phoi_lich_hen.png" alt="Giao diện Điều phối lịch hẹn" />
+</div>
+<p class="caption">Hình 3.13 Giao diện Bảng tổng hợp tra cứu và Điều phối lịch hẹn toàn phòng khám</p>
+<p><b>Mô tả giao diện và cách sử dụng:</b> Tại tab <i>Bảng tổng hợp lịch hẹn</i>, nhân viên lễ tân được trang bị thanh tìm kiếm đa năng (tìm tức thì theo <i>Họ tên, Số điện thoại, Email</i> hoặc <i>Mã phiếu PK-...</i>) kết hợp bộ lọc kép theo trạng thái, chuyên khoa và bác sĩ. Lễ tân dễ dàng tiếp nhận các ca đặt lịch chờ sắp xếp bác sĩ hoặc các ca cần đổi bác sĩ gấp để phân công bác sĩ cùng chuyên khoa còn trống lịch trực.</p>
+
+<div class="fig-wrap">
+  <img src="anh_giao_dien_chuong_3/13_admin_modal_tiep_don_in_phieu.png" alt="Giao diện Modal Tiếp đón và In phiếu khám" />
+</div>
+<p class="caption">Hình 3.14 Giao diện Hồ sơ chi tiết cuộc hẹn, Tiếp đón tại quầy và In phiếu khám</p>
+<p><b>Mô tả giao diện và cách sử dụng:</b> Khi nhấp chuột vào bất kỳ dòng lịch hẹn nào trên bảng, hệ thống mở cửa sổ <i>Hồ sơ chi tiết cuộc hẹn &amp; Tiếp đón bệnh nhân</i>. Tại đây lễ tân kiểm tra toàn bộ thông tin hành chính và triệu chứng bệnh nhân đã khai báo, thực hiện đổi bác sĩ hoặc điều chỉnh ngày/khung giờ hẹn ngay tại chỗ khi cần thiết, xác nhận tiếp đón và bấm nút <b>In phiếu</b> để xuất bản in <i>Phiếu tiếp đón &amp; Xác nhận khám bệnh</i> chuẩn khổ giấy y tế trao cho người bệnh vào phòng khám.</p>
+
+<div class="fig-wrap">
+  <img src="anh_giao_dien_chuong_3/14_admin_quan_ly_bac_si.png" alt="Giao diện Quản lý Bác sĩ" />
+</div>
+<p class="caption">Hình 3.15 Giao diện Quản lý danh mục Đội ngũ Bác sĩ và Chuyên khoa</p>
+<p><b>Mô tả giao diện và cách sử dụng:</b> Hai tab <i>Quản lý chuyên khoa</i> và <i>Quản lý bác sĩ</i> cho phép quản trị viên chủ động thêm mới, cập nhật hoặc xóa thông tin các chuyên khoa và hồ sơ bác sĩ (học vị, năm kinh nghiệm, biểu phí khám, ảnh đại diện, lịch trực). Mọi thay đổi được đồng bộ tức thời ra Trang chủ, biểu mẫu Đặt lịch khám và dữ liệu gợi ý của Trợ lý ảo CareBot.</p>
+
+<h2>3.3 Xây dựng chức năng sử dụng Chatbot</h2>
+<p>Trong thực tế khám bệnh đa khoa, người bệnh thường gặp lúng túng khi không biết triệu chứng sức khỏe của mình cần đăng ký khám ở chuyên khoa nào. Để nâng cao chất lượng hỗ trợ bệnh nhân từ xa, hệ thống tích hợp <b>Trợ lý Bác sĩ Ảo CareBot AI</b> hoạt động xuyên suốt 24/7 trên mọi trang giao diện.</p>
+
+<h3>3.3.1 Quy trình xử lý nghiệp vụ của Trợ lý ảo CareBot</h3>
+<ul>
+  <li><b>Chuẩn hóa văn bản Tiếng Việt linh hoạt:</b> Khi người dùng gửi mô tả triệu chứng, API <i>/api/ai-chat</i> tự động chuẩn hóa bảng mã Unicode, lược bỏ dấu thanh Tiếng Việt giúp nhận diện chính xác cả khi bệnh nhân gõ tiếng Việt có dấu, không dấu hoặc dùng từ ngữ đời thường.</li>
+  <li><b>Cơ chế sàng lọc cảnh báo cấp cứu khẩn cấp (Red-Flag Detection):</b> Trước khi phân loại khoa khám, thuật toán ưu tiên kiểm tra tập từ khóa triệu chứng nguy kịch đe dọa tính mạng (<i>đau ngực dữ dội, khó thở dữ dội, hôn mê, co giật, đột quỵ, liệt nửa người, nôn/ho ra máu...</i>). Nếu phát hiện rủi ro cấp cứu, Chatbot lập tức ngắt luồng đặt lịch thường để hiển thị hộp cảnh báo đỏ khẩn cấp.</li>
+  <li><b>Thuật toán đối sánh trọng số triệu chứng &amp; Truy vấn CSDL trực tiếp:</b> Với các triệu chứng thông thường, hệ thống chấm điểm trọng số các cụm từ khóa bệnh lý trên toàn bộ các chuyên khoa để chọn ra chuyên khoa phù hợp nhất, đồng thời truy vấn trực tiếp cơ sở dữ liệu thông qua Prisma để trích xuất <b>Top 3 bác sĩ giàu kinh nghiệm nhất</b> của chuyên khoa đó kèm lời khuyên chăm sóc sức khỏe ban đầu.</li>
+</ul>
+
+<h3>3.3.2 Giao diện và trải nghiệm người dùng trên CareBot AI</h3>
+
+<div class="fig-wrap">
+  <img src="anh_giao_dien_chuong_3/15_chatbot_carebot_tu_van.png" alt="Giao diện CareBot AI tư vấn triệu chứng" />
+</div>
+<p class="caption">Hình 3.16 Giao diện CareBot AI tư vấn triệu chứng, gợi ý chuyên khoa và bác sĩ tiêu biểu</p>
+<p><b>Mô tả trải nghiệm tư vấn và đặt lịch nhanh:</b> Người dùng nhấn vào biểu tượng nổi <i>AI Khám</i> ở góc dưới bên phải màn hình để mở khung hội thoại. CareBot cung cấp sẵn các thẻ gợi ý triệu chứng phổ biến để người bệnh chọn nhanh chỉ bằng 1 chạm hoặc tự nhập câu hỏi vào ô chat. Ngay sau khi phân tích, CareBot trả về giải thích sơ bộ, lời khuyên chăm sóc tại nhà, thẻ chuyên khoa đề xuất và danh sách bác sĩ chuyên gia kèm nút <b>Đặt bác sĩ</b> / <b>Đặt lịch khoa</b> giúp chuyển tiếp mượt mà sang trang Đặt lịch với thông tin khoa và bác sĩ đã được điền sẵn.</p>
+
+<div class="fig-wrap">
+  <img src="anh_giao_dien_chuong_3/16_chatbot_canh_bao_cap_cuu.png" alt="Giao diện CareBot AI cảnh báo cấp cứu 115" />
+</div>
+<p class="caption">Hình 3.17 Giao diện CareBot AI phát cảnh báo y tế khẩn cấp khi phát hiện triệu chứng nguy kịch</p>
+<p><b>Mô tả trải nghiệm cảnh báo cấp cứu y khoa:</b> Khi người dùng nhập các triệu chứng nguy hiểm cấp tính, khung hội thoại lập tức hiển thị thẻ <b>Hành động khẩn cấp</b> màu đỏ nổi bật kèm khuyến cáo an toàn y tế và hai nút kết nối trực tiếp tới tổng đài <b>Gọi 115 Cấp Cứu</b> hoặc <b>Hotline Phòng Khám</b>, giúp người bệnh và người nhà xử trí đúng hướng trong tình huống khẩn cấp.</p>
+
+<h2>3.4 Đánh giá tổng quan</h2>
+
+<h3>3.4.1 Kết quả đạt được</h3>
+<ul>
+  <li><b>Hoàn thiện quy trình nghiệp vụ khép kín:</b> Hệ thống đáp ứng trọn vẹn vòng đời khám chữa bệnh ngoại trú cho cả 3 nhóm tác nhân (<i>Bệnh nhân – Bác sĩ – Quản trị viên / Lễ tân</i>) từ bước tư vấn triệu chứng bằng Chatbot, đặt lịch trực tuyến chống trùng giờ, tiếp đón &amp; in phiếu khám tại quầy, khám lâm sàng &amp; kê đơn thuốc điện tử, xử lý bác sĩ báo bận đột xuất đến thống kê báo cáo trực quan.</li>
+  <li><b>Trải nghiệm giao diện trực quan, thân thiện:</b> Thiết kế đồng nhất, dễ thao tác với mọi lứa tuổi, hỗ trợ xuất in chuẩn khổ A4 cho cả Phiếu tiếp đón và Đơn thuốc điện tử.</li>
+  <li><b>Đảm bảo tính an toàn và toàn vẹn dữ liệu:</b> Cơ sở dữ liệu chuẩn hóa 3NF với đầy đủ ràng buộc khóa ngoại, mật khẩu người dùng mã hóa một chiều bằng <i>bcryptjs</i> và cơ chế quản lý phiên đăng nhập qua <i>HTTP-Only Cookie</i> ổn định, bảo mật.</li>
+</ul>
+
+<p class="table-caption">Bảng 3.10 Tổng hợp kết quả kiểm thử các luồng chức năng cốt lõi của hệ thống</p>
+<table>
+  <thead>
+    <tr>
+      <th style="width:7%">STT</th>
+      <th style="width:25%">Kịch bản kiểm thử chức năng</th>
+      <th style="width:24%">Đầu vào kiểm thử</th>
+      <th style="width:33%">Kết quả thực tế ghi nhận</th>
+      <th style="width:11%">Đánh giá</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr><td class="center">1</td><td>Đăng ký &amp; Đăng nhập phân quyền</td><td>Nhập SĐT 10 số, mật khẩu hợp lệ; thử SĐT đã tồn tại</td><td>Kiểm tra trùng SĐT chính xác, mã hóa mật khẩu, tự động điều hướng đúng giao diện theo vai trò</td><td class="center">Đạt</td></tr>
+    <tr><td class="center">2</td><td>Tư vấn triệu chứng &amp; Cảnh báo cấp cứu trên CareBot</td><td>Nhập triệu chứng thường và triệu chứng nguy kịch</td><td>Gợi ý đúng chuyên khoa + Top 3 bác sĩ; hiển thị cảnh báo đỏ gọi 115 tức thời với ca nguy kịch</td><td class="center">Đạt</td></tr>
+    <tr><td class="center">3</td><td>Đặt lịch khám 3 bước &amp; Chống trùng khung giờ</td><td>Đặt tự chọn bác sĩ, đặt tự động xếp; kiểm tra giờ đã đặt</td><td>Khóa chính xác khung giờ đã kín, lưu lịch hẹn và tạo thông báo thành công</td><td class="center">Đạt</td></tr>
+    <tr><td class="center">4</td><td>Tiếp đón, Điều phối &amp; In phiếu khám (Admin/Lễ tân)</td><td>Tra cứu phiếu hẹn, phân công bác sĩ, bấm In phiếu tiếp đón</td><td>Cập nhật trạng thái tức thời, bản in A4 rõ nét đúng biểu mẫu y tế</td><td class="center">Đạt</td></tr>
+    <tr><td class="center">5</td><td>Khám lâm sàng, Kê đơn &amp; Báo bận đột xuất (Bác sĩ)</td><td>Nhập chẩn đoán, kê nhiều thuốc; thực hiện Báo bận đột xuất</td><td>Lưu đồng bộ bệnh án và đơn thuốc; khi báo bận tự động chuyển lịch sang Cần điều phối lại</td><td class="center">Đạt</td></tr>
+    <tr><td class="center">6</td><td>Xem bệnh án, In đơn thuốc &amp; Hủy lịch (Bệnh nhân)</td><td>Mở đơn thuốc điện tử xuất PDF; thực hiện hủy lịch sắp tới</td><td>Hiển thị đúng chẩn đoán &amp; liều dùng, xuất PDF sắc nét; hủy lịch giải phóng ngay khung giờ</td><td class="center">Đạt</td></tr>
+  </tbody>
+</table>
+
+<h3>3.4.2 Hạn chế của hệ thống</h3>
+<ul>
+  <li>Hệ thống hiện sử dụng cơ sở dữ liệu SQLite phù hợp cho quy mô phòng khám đơn lẻ và môi trường triển khai thử nghiệm; khi mở rộng lên mô hình chuỗi phòng khám nhiều cơ sở với tải truy cập đồng thời cao sẽ cần chuyển đổi sang hệ quản trị PostgreSQL hoặc MySQL.</li>
+  <li>Chưa tích hợp cổng thanh toán viện phí trực tuyến (VietQR, VNPay, MoMo) và dịch vụ gửi tin nhắn nhắc lịch tự động qua SMS Brandname / Zalo ZNS ra mạng viễn thông bên ngoài.</li>
+  <li>Trợ lý ảo CareBot hiện xử lý dựa trên tập luật từ khóa triệu chứng có trọng số kết hợp truy vấn cơ sở dữ liệu nhằm đảm bảo tốc độ phản hồi nhanh và kiểm soát an toàn y khoa, chưa tích hợp mô hình ngôn ngữ lớn (LLM) đối thoại ngữ cảnh sâu nhiều lượt.</li>
+</ul>
+
+<h3>3.4.3 Hướng phát triển trong tương lai</h3>
+<ul>
+  <li><b>Tích hợp thanh toán trực tuyến và nhắc lịch đa kênh:</b> Bổ sung thanh toán phí đặt khám bằng mã QR động (VietQR / VNPay) và tự động gửi thông báo xác nhận, nhắc lịch tái khám qua Zalo ZNS hoặc Email.</li>
+  <li><b>Nâng cấp CareBot kết hợp AI tạo sinh (RAG Medical AI):</b> Tích hợp API mô hình ngôn ngữ lớn kết hợp kho tri thức y khoa đã kiểm duyệt của phòng khám để nâng cao khả năng hội thoại tự nhiên đa lượt.</li>
+  <li><b>Mở rộng quản lý cận lâm sàng và khám từ xa (Telemedicine):</b> Hỗ trợ lưu trữ hình ảnh X-quang, siêu âm, kết quả xét nghiệm trên bệnh án điện tử và tích hợp tư vấn video trực tuyến giữa bác sĩ với bệnh nhân tái khám từ xa.</li>
+</ul>
+
+</body>
+</html>

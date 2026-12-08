@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8" />
+<title>Đặc tả Cấu trúc Cơ sở dữ liệu - Copy thẳng vào Word</title>
+<style>
+  body {
+    font-family: "Times New Roman", Times, serif;
+    font-size: 13pt;
+    line-height: 1.35;
+    color: #000000;
+    max-width: 900px;
+    margin: 24px auto;
+    padding: 0 16px;
+    background: #ffffff;
+  }
+  .guide {
+    font-family: Arial, sans-serif;
+    font-size: 11pt;
+    background: #f0f7ff;
+    border: 1px solid #93c5fd;
+    padding: 12px 16px;
+    border-radius: 6px;
+    margin-bottom: 24px;
+  }
+  p.caption {
+    text-align: center;
+    font-style: italic;
+    margin: 22px 0 8px 0;
+    font-size: 13pt;
+  }
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-bottom: 18px;
+    font-family: "Times New Roman", Times, serif;
+    font-size: 13pt;
+  }
+  th, td {
+    border: 1px solid #000000;
+    padding: 6px 8px;
+    vertical-align: top;
+  }
+  th {
+    font-weight: bold;
+    text-align: center;
+    background: #ffffff;
+  }
+  td.center {
+    text-align: center;
+  }
+</style>
+</head>
+<body>
+
+<div class="guide">
+  <strong>Mẹo copy 1 lần sang Word đúng chuẩn đồ án (Times New Roman 13pt + Khung viền đen):</strong><br/>
+  Mở file này bằng trình duyệt Chrome/Edge, bôi đen từ <em>Bảng 3.1</em> đến hết <em>Bảng 3.9</em> rồi nhấn <strong>Ctrl + C</strong> và dán (<strong>Ctrl + V</strong>) thẳng vào Word.
+</div>
+
+<p class="caption">Bảng 3.1 Danh sách các bảng trong cơ sở dữ liệu hệ thống</p>
+<table>
+  <thead>
+    <tr>
+      <th style="width:7%">STT</th>
+      <th style="width:18%">Tên bảng</th>
+      <th style="width:20%">Tên bảng Tiếng Việt</th>
+      <th style="width:13%">Khóa chính</th>
+      <th style="width:42%">Mô tả chức năng lưu trữ</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr><td class="center">1</td><td><b>User</b></td><td>Người dùng</td><td>id</td><td>Lưu thông tin tài khoản xác thực và phân quyền cho Bệnh nhân, Bác sĩ, Quản trị viên / Lễ tân</td></tr>
+    <tr><td class="center">2</td><td><b>Specialty</b></td><td>Chuyên khoa</td><td>id</td><td>Lưu danh mục các chuyên khoa khám chữa bệnh của phòng khám</td></tr>
+    <tr><td class="center">3</td><td><b>DoctorInfo</b></td><td>Hồ sơ bác sĩ</td><td>id</td><td>Lưu thông tin chuyên môn, học vị, kinh nghiệm và chi phí khám của bác sĩ</td></tr>
+    <tr><td class="center">4</td><td><b>DoctorSchedule</b></td><td>Lịch trực bác sĩ</td><td>id</td><td>Lưu khung giờ làm việc định kỳ theo thứ trong tuần và thời lượng ca khám của bác sĩ</td></tr>
+    <tr><td class="center">5</td><td><b>Appointment</b></td><td>Lịch hẹn khám</td><td>id</td><td>Lưu thông tin đặt lịch khám bệnh trực tuyến, trạng thái cuộc hẹn và bác sĩ phụ trách</td></tr>
+    <tr><td class="center">6</td><td><b>MedicalRecord</b></td><td>Hồ sơ bệnh án</td><td>id</td><td>Lưu kết quả khám lâm sàng, triệu chứng, chẩn đoán và lời dặn của bác sĩ</td></tr>
+    <tr><td class="center">7</td><td><b>Prescription</b></td><td>Chi tiết đơn thuốc</td><td>id</td><td>Lưu danh sách từng loại thuốc kê đơn, liều lượng, tần suất và thời gian sử dụng</td></tr>
+    <tr><td class="center">8</td><td><b>Notification</b></td><td>Thông báo</td><td>id</td><td>Lưu thông báo xác nhận lịch hẹn, điều phối ca khám và cảnh báo bác sĩ bận đột xuất</td></tr>
+  </tbody>
+</table>
+
+<p class="caption">Bảng 3.2 Đặc tả cấu trúc bảng User (Người dùng)</p>
+<table>
+  <thead>
+    <tr>
+      <th style="width:7%">STT</th>
+      <th style="width:20%">Tên trường</th>
+      <th style="width:16%">Kiểu dữ liệu</th>
+      <th style="width:22%">Khóa / Ràng buộc</th>
+      <th style="width:35%">Mô tả</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr><td class="center">1</td><td><b>id</b></td><td>varchar(36)</td><td>PK, NOT NULL</td><td>Mã định danh duy nhất của người dùng (UUID)</td></tr>
+    <tr><td class="center">2</td><td><b>fullName</b></td><td>varchar(150)</td><td>NOT NULL</td><td>Họ và tên đầy đủ của người dùng</td></tr>
+    <tr><td class="center">3</td><td><b>email</b></td><td>varchar(150)</td><td>UNIQUE, NOT NULL</td><td>Địa chỉ email liên hệ của người dùng (không trùng lặp)</td></tr>
+    <tr><td class="center">4</td><td><b>phone</b></td><td>varchar(20)</td><td>NOT NULL</td><td>Số điện thoại dùng để đăng nhập và liên hệ xác nhận lịch khám</td></tr>
+    <tr><td class="center">5</td><td><b>passwordHash</b></td><td>varchar(255)</td><td>NOT NULL</td><td>Mật khẩu tài khoản đã được mã hóa bảo mật một chiều (bcrypt)</td></tr>
+    <tr><td class="center">6</td><td><b>role</b></td><td>varchar(20)</td><td>NOT NULL</td><td>Vai trò phân quyền trên hệ thống (PATIENT, DOCTOR, ADMIN)</td></tr>
+    <tr><td class="center">7</td><td><b>avatarUrl</b></td><td>text</td><td>NULL</td><td>Đường dẫn hoặc dữ liệu hình ảnh đại diện cá nhân</td></tr>
+    <tr><td class="center">8</td><td><b>createdAt</b></td><td>datetime</td><td>NOT NULL</td><td>Ngày giờ khởi tạo tài khoản trên hệ thống</td></tr>
+  </tbody>
+</table>
+
+<p class="caption">Bảng 3.3 Đặc tả cấu trúc bảng Specialty (Chuyên khoa)</p>
+<table>
+  <thead>
+    <tr>
+      <th style="width:7%">STT</th>
+      <th style="width:20%">Tên trường</th>
+      <th style="width:16%">Kiểu dữ liệu</th>
+      <th style="width:22%">Khóa / Ràng buộc</th>
+      <th style="width:35%">Mô tả</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr><td class="center">1</td><td><b>id</b></td><td>varchar(36)</td><td>PK, NOT NULL</td><td>Mã định danh duy nhất của chuyên khoa (UUID)</td></tr>
+    <tr><td class="center">2</td><td><b>name</b></td><td>varchar(150)</td><td>NOT NULL</td><td>Tên chuyên khoa khám bệnh (Ví dụ: Khoa Nội Tổng Quát, Khoa Tim Mạch...)</td></tr>
+    <tr><td class="center">3</td><td><b>description</b></td><td>text</td><td>NOT NULL</td><td>Mô tả chi tiết chức năng thăm khám và các bệnh lý điều trị của chuyên khoa</td></tr>
+    <tr><td class="center">4</td><td><b>iconUrl</b></td><td>varchar(255)</td><td>NULL</td><td>Đường dẫn ảnh minh họa hoặc mã biểu tượng nhận diện chuyên khoa</td></tr>
+  </tbody>
+</table>
+
+<p class="caption">Bảng 3.4 Đặc tả cấu trúc bảng DoctorInfo (Hồ sơ bác sĩ)</p>
+<table>
+  <thead>
+    <tr>
+      <th style="width:7%">STT</th>
+      <th style="width:20%">Tên trường</th>
+      <th style="width:16%">Kiểu dữ liệu</th>
+      <th style="width:22%">Khóa / Ràng buộc</th>
+      <th style="width:35%">Mô tả</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr><td class="center">1</td><td><b>id</b></td><td>varchar(36)</td><td>PK, NOT NULL</td><td>Mã định danh duy nhất của hồ sơ bác sĩ (UUID)</td></tr>
+    <tr><td class="center">2</td><td><b>userId</b></td><td>varchar(36)</td><td>FK (User.id), UNIQUE, NOT NULL</td><td>Khóa ngoại tham chiếu 1 - 1 tới bảng User xác định tài khoản đăng nhập của bác sĩ</td></tr>
+    <tr><td class="center">3</td><td><b>specialtyId</b></td><td>varchar(36)</td><td>FK (Specialty.id), NOT NULL</td><td>Khóa ngoại tham chiếu tới bảng Specialty xác định chuyên khoa bác sĩ công tác</td></tr>
+    <tr><td class="center">4</td><td><b>degree</b></td><td>varchar(100)</td><td>NOT NULL</td><td>Học hàm, học vị chuyên môn (TS.BS, BS.CKII, ThS.BS, BS.CKI)</td></tr>
+    <tr><td class="center">5</td><td><b>experienceYears</b></td><td>int</td><td>NOT NULL</td><td>Số năm kinh nghiệm khám chữa bệnh lâm sàng</td></tr>
+    <tr><td class="center">6</td><td><b>bio</b></td><td>text</td><td>NOT NULL</td><td>Tiểu sử công tác và thế mạnh chuyên môn của bác sĩ</td></tr>
+    <tr><td class="center">7</td><td><b>consultationFee</b></td><td>float</td><td>NOT NULL</td><td>Chi phí khám bệnh niêm yết cho một lượt khám (VNĐ)</td></tr>
+  </tbody>
+</table>
+
+<p class="caption">Bảng 3.5 Đặc tả cấu trúc bảng DoctorSchedule (Lịch trực bác sĩ)</p>
+<table>
+  <thead>
+    <tr>
+      <th style="width:7%">STT</th>
+      <th style="width:20%">Tên trường</th>
+      <th style="width:16%">Kiểu dữ liệu</th>
+      <th style="width:22%">Khóa / Ràng buộc</th>
+      <th style="width:35%">Mô tả</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr><td class="center">1</td><td><b>id</b></td><td>varchar(36)</td><td>PK, NOT NULL</td><td>Mã định danh duy nhất của ca trực (UUID)</td></tr>
+    <tr><td class="center">2</td><td><b>doctorId</b></td><td>varchar(36)</td><td>FK (DoctorInfo.id), NOT NULL</td><td>Khóa ngoại tham chiếu tới bảng DoctorInfo xác định bác sĩ sở hữu lịch trực</td></tr>
+    <tr><td class="center">3</td><td><b>dayOfWeek</b></td><td>int</td><td>NOT NULL</td><td>Thứ làm việc trong tuần (quy ước từ 0: Chủ nhật đến 6: Thứ bảy)</td></tr>
+    <tr><td class="center">4</td><td><b>startTime</b></td><td>varchar(10)</td><td>NOT NULL</td><td>Thời gian bắt đầu ca làm việc trong ngày (định dạng HH:mm, ví dụ 08:00)</td></tr>
+    <tr><td class="center">5</td><td><b>endTime</b></td><td>varchar(10)</td><td>NOT NULL</td><td>Thời gian kết thúc ca làm việc trong ngày (định dạng HH:mm, ví dụ 17:00)</td></tr>
+    <tr><td class="center">6</td><td><b>slotDurationMinutes</b></td><td>int</td><td>NOT NULL</td><td>Thời lượng tiêu chuẩn của mỗi khung giờ khám (mặc định 30 phút)</td></tr>
+  </tbody>
+</table>
+
+<p class="caption">Bảng 3.6 Đặc tả cấu trúc bảng Appointment (Lịch hẹn khám)</p>
+<table>
+  <thead>
+    <tr>
+      <th style="width:7%">STT</th>
+      <th style="width:20%">Tên trường</th>
+      <th style="width:16%">Kiểu dữ liệu</th>
+      <th style="width:22%">Khóa / Ràng buộc</th>
+      <th style="width:35%">Mô tả</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr><td class="center">1</td><td><b>id</b></td><td>varchar(36)</td><td>PK, NOT NULL</td><td>Mã định danh duy nhất của phiếu lịch hẹn khám (UUID)</td></tr>
+    <tr><td class="center">2</td><td><b>patientId</b></td><td>varchar(36)</td><td>FK (User.id), NOT NULL</td><td>Khóa ngoại tham chiếu tới bảng User xác định bệnh nhân đặt lịch khám</td></tr>
+    <tr><td class="center">3</td><td><b>doctorId</b></td><td>varchar(36)</td><td>FK (DoctorInfo.id), NULL</td><td>Khóa ngoại tham chiếu tới bảng DoctorInfo xác định bác sĩ phụ trách (có thể trống khi chờ điều phối)</td></tr>
+    <tr><td class="center">4</td><td><b>specialtyId</b></td><td>varchar(36)</td><td>FK (Specialty.id), NOT NULL</td><td>Khóa ngoại tham chiếu tới bảng Specialty xác định chuyên khoa đăng ký khám</td></tr>
+    <tr><td class="center">5</td><td><b>appointmentDate</b></td><td>varchar(15)</td><td>NOT NULL</td><td>Ngày hẹn đến khám bệnh (định dạng YYYY-MM-DD)</td></tr>
+    <tr><td class="center">6</td><td><b>appointmentTime</b></td><td>varchar(10)</td><td>NOT NULL</td><td>Khung giờ hẹn khám cụ thể (định dạng HH:mm)</td></tr>
+    <tr><td class="center">7</td><td><b>status</b></td><td>varchar(30)</td><td>NOT NULL</td><td>Trạng thái lịch hẹn (PENDING, CONFIRMED, COMPLETED, CANCELLED, NEEDS_REASSIGNMENT)</td></tr>
+    <tr><td class="center">8</td><td><b>bookingType</b></td><td>varchar(30)</td><td>NOT NULL</td><td>Hình thức chọn bác sĩ (SELF_SELECTED: Tự chọn bác sĩ, AUTO_ASSIGN: Hệ thống/Lễ tân sắp xếp)</td></tr>
+    <tr><td class="center">9</td><td><b>patientNotes</b></td><td>text</td><td>NULL</td><td>Ghi chú mô tả triệu chứng hoặc yêu cầu ban đầu của bệnh nhân khi đặt lịch</td></tr>
+    <tr><td class="center">10</td><td><b>createdAt</b></td><td>datetime</td><td>NOT NULL</td><td>Thời điểm bệnh nhân gửi yêu cầu đặt lịch khám</td></tr>
+  </tbody>
+</table>
+
+<p class="caption">Bảng 3.7 Đặc tả cấu trúc bảng MedicalRecord (Hồ sơ bệnh án)</p>
+<table>
+  <thead>
+    <tr>
+      <th style="width:7%">STT</th>
+      <th style="width:20%">Tên trường</th>
+      <th style="width:16%">Kiểu dữ liệu</th>
+      <th style="width:22%">Khóa / Ràng buộc</th>
+      <th style="width:35%">Mô tả</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr><td class="center">1</td><td><b>id</b></td><td>varchar(36)</td><td>PK, NOT NULL</td><td>Mã định danh duy nhất của hồ sơ bệnh án điện tử (UUID)</td></tr>
+    <tr><td class="center">2</td><td><b>appointmentId</b></td><td>varchar(36)</td><td>FK (Appointment.id), UNIQUE, NOT NULL</td><td>Khóa ngoại tham chiếu 1 - 1 tới bảng Appointment xác định ca hẹn khám tương ứng</td></tr>
+    <tr><td class="center">3</td><td><b>patientId</b></td><td>varchar(36)</td><td>FK (User.id), NOT NULL</td><td>Khóa ngoại tham chiếu tới bảng User xác định bệnh nhân được khám</td></tr>
+    <tr><td class="center">4</td><td><b>doctorId</b></td><td>varchar(36)</td><td>FK (DoctorInfo.id), NOT NULL</td><td>Khóa ngoại tham chiếu tới bảng DoctorInfo xác định bác sĩ trực tiếp thăm khám</td></tr>
+    <tr><td class="center">5</td><td><b>symptoms</b></td><td>text</td><td>NOT NULL</td><td>Triệu chứng lâm sàng thực tế bác sĩ ghi nhận trong quá trình thăm khám</td></tr>
+    <tr><td class="center">6</td><td><b>diagnosis</b></td><td>text</td><td>NOT NULL</td><td>Kết luận chẩn đoán bệnh lý của bác sĩ chuyên khoa</td></tr>
+    <tr><td class="center">7</td><td><b>notes</b></td><td>text</td><td>NULL</td><td>Lời dặn dò điều trị, chế độ sinh hoạt và hẹn lịch tái khám</td></tr>
+    <tr><td class="center">8</td><td><b>createdAt</b></td><td>datetime</td><td>NOT NULL</td><td>Thời điểm hoàn tất lưu hồ sơ bệnh án</td></tr>
+  </tbody>
+</table>
+
+<p class="caption">Bảng 3.8 Đặc tả cấu trúc bảng Prescription (Chi tiết đơn thuốc)</p>
+<table>
+  <thead>
+    <tr>
+      <th style="width:7%">STT</th>
+      <th style="width:20%">Tên trường</th>
+      <th style="width:16%">Kiểu dữ liệu</th>
+      <th style="width:22%">Khóa / Ràng buộc</th>
+      <th style="width:35%">Mô tả</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr><td class="center">1</td><td><b>id</b></td><td>varchar(36)</td><td>PK, NOT NULL</td><td>Mã định danh duy nhất của dòng thuốc kê đơn (UUID)</td></tr>
+    <tr><td class="center">2</td><td><b>medicalRecordId</b></td><td>varchar(36)</td><td>FK (MedicalRecord.id), NOT NULL</td><td>Khóa ngoại tham chiếu tới bảng MedicalRecord xác định bệnh án chứa đơn thuốc</td></tr>
+    <tr><td class="center">3</td><td><b>medicineName</b></td><td>varchar(200)</td><td>NOT NULL</td><td>Tên thuốc, hoạt chất và hàm lượng (Ví dụ: Paracetamol 500mg)</td></tr>
+    <tr><td class="center">4</td><td><b>dosage</b></td><td>varchar(100)</td><td>NOT NULL</td><td>Liều lượng sử dụng cho mỗi lần uống (Ví dụ: 1 viên/lần)</td></tr>
+    <tr><td class="center">5</td><td><b>frequency</b></td><td>varchar(100)</td><td>NOT NULL</td><td>Số lần dùng thuốc trong ngày (Ví dụ: 2 lần/ngày - Sáng, Tối)</td></tr>
+    <tr><td class="center">6</td><td><b>duration</b></td><td>varchar(100)</td><td>NOT NULL</td><td>Thời gian duy trì đợt dùng thuốc (Ví dụ: 5 ngày)</td></tr>
+    <tr><td class="center">7</td><td><b>notes</b></td><td>text</td><td>NULL</td><td>Ghi chú hướng dẫn cách dùng chi tiết (Ví dụ: Uống sau khi ăn no)</td></tr>
+  </tbody>
+</table>
+
+<p class="caption">Bảng 3.9 Đặc tả cấu trúc bảng Notification (Thông báo hệ thống)</p>
+<table>
+  <thead>
+    <tr>
+      <th style="width:7%">STT</th>
+      <th style="width:20%">Tên trường</th>
+      <th style="width:16%">Kiểu dữ liệu</th>
+      <th style="width:22%">Khóa / Ràng buộc</th>
+      <th style="width:35%">Mô tả</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr><td class="center">1</td><td><b>id</b></td><td>varchar(36)</td><td>PK, NOT NULL</td><td>Mã định danh duy nhất của thông báo (UUID)</td></tr>
+    <tr><td class="center">2</td><td><b>userId</b></td><td>varchar(36)</td><td>FK (User.id), NOT NULL</td><td>Khóa ngoại tham chiếu tới bảng User xác định người nhận thông báo</td></tr>
+    <tr><td class="center">3</td><td><b>appointmentId</b></td><td>varchar(36)</td><td>FK (Appointment.id), NULL</td><td>Khóa ngoại tham chiếu tới bảng Appointment liên kết lịch hẹn phát sinh thông báo</td></tr>
+    <tr><td class="center">4</td><td><b>message</b></td><td>text</td><td>NOT NULL</td><td>Nội dung chi tiết của thông báo gửi tới người dùng</td></tr>
+    <tr><td class="center">5</td><td><b>type</b></td><td>varchar(40)</td><td>NOT NULL</td><td>Loại thông báo nghiệp vụ (NEW_BOOKING, URGENT_DOCTOR_BUSY, GENERAL)</td></tr>
+    <tr><td class="center">6</td><td><b>isRead</b></td><td>boolean</td><td>NOT NULL</td><td>Trạng thái đánh dấu người dùng đã xem thông báo hay chưa (true / false)</td></tr>
+    <tr><td class="center">7</td><td><b>createdAt</b></td><td>datetime</td><td>NOT NULL</td><td>Thời điểm hệ thống khởi tạo thông báo</td></tr>
+  </tbody>
+</table>
+
+</body>
+</html>
