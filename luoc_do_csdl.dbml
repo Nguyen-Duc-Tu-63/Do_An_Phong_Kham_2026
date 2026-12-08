@@ -1,0 +1,83 @@
+// Lược đồ Cơ sở dữ liệu Hệ thống Phòng khám Đa khoa CarePlus+ (PhongKham2026)
+// Có thể dán trực tiếp vào https://dbdiagram.io/d
+
+Table User {
+  id varchar(36) [pk]
+  fullName varchar(150) [not null]
+  email varchar(150) [unique, not null]
+  phone varchar(20) [not null]
+  passwordHash varchar(255) [not null]
+  role varchar(20) [not null, default: 'PATIENT']
+  avatarUrl text
+  createdAt datetime [default: `now()`]
+}
+
+Table Specialty {
+  id varchar(36) [pk]
+  name varchar(150) [not null]
+  description text [not null]
+  iconUrl varchar(255)
+}
+
+Table DoctorInfo {
+  id varchar(36) [pk]
+  userId varchar(36) [unique, not null, ref: - User.id]
+  specialtyId varchar(36) [not null, ref: > Specialty.id]
+  degree varchar(100) [not null]
+  experienceYears int [not null]
+  bio text [not null]
+  consultationFee float [not null]
+}
+
+Table DoctorSchedule {
+  id varchar(36) [pk]
+  doctorId varchar(36) [not null, ref: > DoctorInfo.id]
+  dayOfWeek int [not null]
+  startTime varchar(10) [not null]
+  endTime varchar(10) [not null]
+  slotDurationMinutes int [not null, default: 30]
+}
+
+Table Appointment {
+  id varchar(36) [pk]
+  patientId varchar(36) [not null, ref: > User.id]
+  doctorId varchar(36) [ref: > DoctorInfo.id]
+  specialtyId varchar(36) [not null, ref: > Specialty.id]
+  appointmentDate varchar(15) [not null]
+  appointmentTime varchar(10) [not null]
+  status varchar(30) [not null, default: 'PENDING']
+  bookingType varchar(30) [not null, default: 'SELF_SELECTED']
+  patientNotes text
+  createdAt datetime [default: `now()`]
+}
+
+Table MedicalRecord {
+  id varchar(36) [pk]
+  patientId varchar(36) [not null, ref: > User.id]
+  doctorId varchar(36) [not null, ref: > DoctorInfo.id]
+  appointmentId varchar(36) [unique, not null, ref: - Appointment.id]
+  symptoms text [not null]
+  diagnosis text [not null]
+  notes text
+  createdAt datetime [default: `now()`]
+}
+
+Table Prescription {
+  id varchar(36) [pk]
+  medicalRecordId varchar(36) [not null, ref: > MedicalRecord.id]
+  medicineName varchar(200) [not null]
+  dosage varchar(100) [not null]
+  frequency varchar(100) [not null]
+  duration varchar(100) [not null]
+  notes text
+}
+
+Table Notification {
+  id varchar(36) [pk]
+  userId varchar(36) [not null, ref: > User.id]
+  appointmentId varchar(36) [ref: > Appointment.id]
+  message text [not null]
+  type varchar(40) [not null, default: 'GENERAL']
+  isRead boolean [not null, default: false]
+  createdAt datetime [default: `now()`]
+}
