@@ -19,7 +19,23 @@
   - Front-end: next (Next.js 14 App Router), react, react-dom, tailwindcss, lucide-react (bộ biểu tượng chuyên ngành y tế), react-hook-form, zod (kiểm tra ràng buộc dữ liệu biểu mẫu), recharts (vẽ biểu đồ thống kê trực quan), sonner (hiển thị thông báo phản hồi tức thời), date-fns, clsx, tailwind-merge...
   - Back-end: Next.js API Route Handlers, @prisma/client, prisma (ORM ánh xạ đối tượng – quan hệ an toàn kiểu dữ liệu), bcryptjs (mã hóa mật khẩu một chiều), cơ chế xác thực phiên người dùng qua HTTP-Only Cookie...
 - Triển khai hệ quản trị cơ sở dữ liệu quan hệ SQLite kết hợp công cụ quản trị trực quan Prisma Studio phục vụ lưu trữ, truy vấn và kiểm thử dữ liệu hệ thống.
+- Sử dụng Google Antigravity IDE hỗ trợ phân tích kiến trúc, kiểm tra lỗi mã nguồn TypeScript, tối ưu giao diện và tự động hóa kiểm thử.
+- Sử dụng Draw.io và dbdiagram.io để thiết kế hệ thống sơ đồ UML và lược đồ cơ sở dữ liệu quan hệ.
 - Sử dụng Git và Github để quản lý phiên bản mã nguồn và theo dõi lịch sử phát triển cho dự án.
+
+*Bảng 3.1 Tổng hợp các phần mềm và công cụ hỗ trợ trong quá trình thực hiện dự án*
+
+| STT | Tên công cụ / Phần mềm | Phân loại | Mục đích và vai trò sử dụng trong dự án |
+| :---: | :--- | :--- | :--- |
+| 1 | **Visual Studio Code (VS Code)** | Môi trường lập trình (IDE) | Soạn thảo, tổ chức và gỡ lỗi mã nguồn TypeScript, React, Next.js kết hợp các tiện ích mở rộng (ESLint, Prettier, Tailwind CSS IntelliSense, Prisma) |
+| 2 | **Google Antigravity IDE** | Môi trường phát triển tích hợp AI | Hỗ trợ lập trình thông minh, rà soát lỗi kiểu dữ liệu, tối ưu hóa giao diện người dùng, sinh dữ liệu kiểm thử và chuẩn hóa tài liệu kỹ thuật |
+| 3 | **Node.js & npm** | Môi trường thực thi & Quản lý gói | Cung cấp môi trường vận hành máy chủ ứng dụng Next.js 14 và cài đặt, quản lý đồng bộ toàn bộ thư viện Front-end, Back-end |
+| 4 | **SQLite & Prisma Studio** | Quản trị cơ sở dữ liệu | Lưu trữ cơ sở dữ liệu quan hệ cục bộ và cung cấp giao diện trực quan để tra cứu, kiểm tra tính toàn vẹn dữ liệu giữa các bảng |
+| 5 | **Draw.io (diagrams.net)** | Thiết kế mô hình UML | Xây dựng trọn bộ sơ đồ phân tích và thiết kế hệ thống gồm: Sơ đồ Use Case tổng quát và phân rã, Biểu đồ tuần tự, Biểu đồ hoạt động, Biểu đồ lớp |
+| 6 | **dbdiagram.io (DBML)** | Thiết kế lược đồ CSDL | Mô hình hóa trực quan lược đồ cơ sở dữ liệu quan hệ 8 bảng và thể hiện chi tiết các liên kết khóa chính – khóa ngoại (PK – FK) |
+| 7 | **Git & GitHub** | Quản lý phiên bản mã nguồn | Lưu trữ kho mã nguồn tập trung, quản lý các mốc thay đổi theo từng giai đoạn phát triển và sao lưu dự án an toàn |
+| 8 | **Google Chrome & DevTools** | Kiểm thử & Gỡ lỗi giao diện | Kiểm thử khả năng hiển thị tương thích đa thiết bị (Responsive), giám sát luồng gọi RESTful API, kiểm tra Cookie phiên đăng nhập và hiệu năng tải trang |
+| 9 | **Microsoft Word** | Soạn thảo tài liệu báo cáo | Biên soạn, trình bày quyển báo cáo tổng kết quá trình khảo sát, phân tích thiết kế, xây dựng và đánh giá hệ thống |
 
 ### *3.1.2 Khởi tạo dự án*
 
@@ -207,8 +223,48 @@ Khi người bệnh nhập các biểu hiện nguy hiểm cấp tính (ví dụ:
 
 ## 3.4 Đánh giá tổng quan hệ thống
 
-Qua quá trình xây dựng, tích hợp và chạy thử nghiệm thực tế trên máy tính cá nhân, em nhận thấy website Quản lý và Đặt lịch Phòng khám Đa khoa CarePlus+ đã cơ bản hoàn thiện, vận hành ổn định và đáp ứng tốt các nhu cầu nghiệp vụ cốt lõi đặt ra ban đầu. Hệ thống đã giải quyết trọn vẹn bài toán kết nối trực tuyến giữa người bệnh và cơ sở y tế, giúp người bệnh chủ động thực hiện đầy đủ các chức năng thiết yếu như tìm hiểu thông tin chuyên khoa và đội ngũ y bác sĩ, trò chuyện với trợ lý ảo CareBot AI để được tư vấn định hướng khoa khám phù hợp cũng như nhận cảnh báo sớm trước các triệu chứng cấp cứu nguy hiểm, đặt lịch hẹn khám nhanh chóng theo quy trình ba bước (tự chọn bác sĩ mong muốn hoặc để hệ thống sắp xếp) mà không xảy ra tình trạng trùng lặp khung giờ, đồng thời dễ dàng theo dõi tiến độ, chủ động hủy lịch hẹn, tra cứu lịch sử bệnh án và xuất in đơn thuốc điện tử mọi lúc mọi nơi.
+Qua quá trình xây dựng, tích hợp và chạy thử nghiệm thực tế trên máy tính cá nhân, em nhận thấy website Quản lý và Đặt lịch Phòng khám Đa khoa CarePlus+ đã cơ bản hoàn thiện, vận hành ổn định và đáp ứng tốt các nhu cầu nghiệp vụ cốt lõi đặt ra ban đầu. Hệ thống đã giải quyết trọn vẹn bài toán kết nối trực tuyến giữa người bệnh và cơ sở y tế, giúp người bệnh chủ động thực hiện đầy đủ các chức năng thiết yếu như tìm hiểu thông tin chuyên khoa và đội ngũ y bác sĩ, trò chuyện với trợ lý ảo CareBot AI để được tư vấn định hướng khoa khám phù hợp cũng như nhận cảnh báo sớm trước các triệu chứng cấp cứu nguy hiểm, đặt lịch hẹn khám nhanh chóng theo quy trình ba bước mà không xảy ra tình trạng trùng lặp khung giờ, đồng thời dễ dàng theo dõi tiến độ, chủ động hủy lịch hẹn, tra cứu lịch sử bệnh án và xuất in đơn thuốc điện tử. Bên cạnh đó, hệ thống cũng đã cung cấp không gian làm việc đồng bộ cho bác sĩ (quản lý hàng chờ, khám lâm sàng, kê đơn thuốc, báo bận đột xuất) và bộ công cụ điều hành toàn diện cho quản trị viên, lễ tân (tiếp đón và in phiếu khám, điều phối bác sĩ, quản lý danh mục, thống kê báo cáo). Nhìn chung, hệ thống đã đạt được đầy đủ các mục tiêu đề ra nhưng vẫn cần tiếp tục cải thiện thêm về mặt hiệu năng cơ sở dữ liệu quy mô lớn cũng như bổ sung một số tính năng nâng cao để đáp ứng ngày càng hoàn thiện hơn nhu cầu thực tế.
 
-Bên cạnh trải nghiệm dành cho người bệnh, hệ thống cũng đã xây dựng được không gian làm việc đồng bộ và chặt chẽ cho đội ngũ chuyên môn và bộ phận vận hành phòng khám. Đối với bác sĩ, giao diện bàn làm việc riêng biệt hỗ trợ quản lý danh sách hàng chờ theo thời gian thực, ghi nhận triệu chứng lâm sàng, kết luận chẩn đoán, kê đơn thuốc điện tử nhiều danh mục thuốc và chủ động báo bận đột xuất khi phát sinh lịch công tác khẩn cấp. Đối với quản trị viên và nhân viên lễ tân, hệ thống cung cấp đầy đủ các công cụ phục vụ điều hành toàn diện như tiếp đón bệnh nhân tại quầy, tra cứu nhanh hồ sơ lịch hẹn, xuất in phiếu tiếp đón khám bệnh chuẩn biểu mẫu y tế, phân công hoặc điều chuyển bác sĩ thay thế kịp thời, quản lý danh mục chuyên khoa – bác sĩ và giám sát hiệu quả hoạt động, doanh thu thông qua hệ thống biểu đồ thống kê trực quan.
+### *3.4.1 Kết quả đạt được*
 
-Xét trên phương diện kỹ thuật và kiến trúc phần mềm, việc kết hợp nền tảng Next.js Full-stack, ngôn ngữ TypeScript, Tailwind CSS cùng cơ sở dữ liệu quan hệ chuẩn hóa thông qua Prisma ORM đã giúp hệ thống đạt tốc độ phản hồi nhanh, giao diện hiện đại, tương thích tốt trên cả máy tính lẫn thiết bị di động, đồng thời đảm bảo tính toàn vẹn dữ liệu và an toàn bảo mật tài khoản người dùng. Nhìn chung, hệ thống đã hoàn thành đầy đủ các mục tiêu nghiên cứu của đồ án và có tính khả thi cao khi áp dụng vào quy trình vận hành thực tế tại các phòng khám đa khoa vừa và nhỏ. Tuy nhiên, trong khuôn khổ thời gian thực hiện đề tài và môi trường triển khai cục bộ, hệ thống vẫn cần tiếp tục được tối ưu hóa thêm về mặt hiệu năng chịu tải với hệ quản trị cơ sở dữ liệu quy mô lớn, đồng thời bổ sung thêm một số tính năng nâng cao như thanh toán viện phí trực tuyến, gửi thông báo nhắc lịch tự động qua SMS/Zalo và tích hợp mô hình trí tuệ nhân tạo hội thoại chuyên sâu để ngày càng đáp ứng hoàn hảo hơn nhu cầu thực tiễn của người bệnh và cơ sở y tế.
+#### **a) Về chức năng**
+
+Hệ thống đã hoàn thiện đầy đủ quy trình nghiệp vụ khép kín liên thông giữa **3 phân hệ người dùng** (*Bệnh nhân – Bác sĩ – Quản trị viên / Lễ tân*) cùng mô-đun **Trợ lý ảo CareBot AI**:
+
+- **Phân hệ Bệnh nhân:** Hoàn thiện chức năng đăng ký, đăng nhập bằng số điện thoại; xem danh mục chuyên khoa và đội ngũ bác sĩ; tư vấn triệu chứng sức khỏe và cảnh báo cấp cứu 115 qua CareBot AI; đặt lịch khám trực tuyến 3 bước (tự chọn bác sĩ hoặc để hệ thống sắp xếp) có kiểm tra chống trùng giờ thời gian thực; theo dõi trạng thái lịch hẹn, chủ động hủy lịch; xem lịch sử bệnh án, đơn thuốc điện tử, xuất in đơn thuốc PDF và cập nhật hồ sơ cá nhân.
+- **Phân hệ Bác sĩ:** Hoàn thiện bàn làm việc quản lý danh sách hàng chờ bệnh nhân theo ngày; tiếp nhận khám lâm sàng, ghi nhận triệu chứng, kết luận chẩn đoán, kê đơn thuốc điện tử nhiều danh mục thuốc; tra cứu lịch sử ca khám và báo bận đột xuất tự động kích hoạt luồng điều phối lại.
+- **Phân hệ Quản trị viên và Lễ tân:** Hoàn thiện bảng điều khiển thống kê biểu đồ trực quan theo thời gian thực; tra cứu đa tiêu chí, tiếp đón tại quầy, phân công/thay đổi bác sĩ phụ trách, xử lý đổi bác sĩ khẩn cấp, xuất in *Phiếu tiếp đón & Xác nhận khám bệnh* chuẩn A4; quản lý toàn diện danh mục chuyên khoa và hồ sơ bác sĩ.
+
+*Bảng 3.2 Tổng hợp kết quả kiểm thử các luồng chức năng cốt lõi của hệ thống*
+
+| STT | Kịch bản kiểm thử chức năng | Đầu vào kiểm thử | Kết quả thực tế ghi nhận | Đánh giá |
+| :-: | :--- | :--- | :--- | :---: |
+| 1 | Đăng ký & Đăng nhập theo vai trò | Nhập SĐT 10 số, mật khẩu hợp lệ / thử SĐT trùng | Kiểm tra trùng SĐT chính xác, mã hóa mật khẩu, tự động điều hướng đúng phân hệ theo vai trò | Đạt |
+| 2 | Tư vấn triệu chứng & Cảnh báo cấp cứu trên CareBot AI | Gửi triệu chứng thường & triệu chứng cấp cứu nguy kịch | Gợi ý đúng chuyên khoa + Top 3 bác sĩ; bật cảnh báo đỏ 115 tức thì khi có từ khóa nguy kịch | Đạt |
+| 3 | Đặt lịch khám 3 bước & Chống trùng giờ | Đặt tự chọn bác sĩ và đặt tự động xếp; thử đặt khung giờ đã kín | Chỉ mở các khung giờ trống, khóa ca đã đặt, lưu phiếu hẹn và gửi thông báo thành công | Đạt |
+| 4 | Tiếp đón, Điều phối & In phiếu khám (Admin/Lễ tân) | Tìm kiếm phiếu hẹn, phân công/đổi bác sĩ, bấm In phiếu | Cập nhật lịch hẹn tức thời, bản in A4 sạch đẹp đúng mẫu y tế không lẫn nền giao diện | Đạt |
+| 5 | Khám lâm sàng, Kê đơn thuốc & Báo bận đột xuất (Bác sĩ) | Nhập chẩn đoán, thêm nhiều dòng thuốc; thử Báo bận đột xuất | Lưu đồng bộ bệnh án + đơn thuốc; khi báo bận tự động chuyển ca sang Cần điều phối lại & báo Admin | Đạt |
+| 6 | Xem lịch sử bệnh án, In đơn thuốc & Hủy lịch (Bệnh nhân) | Mở tab Đơn thuốc điện tử in PDF; thử Hủy lịch hẹn sắp tới | Hiển thị đầy đủ chẩn đoán & liều dùng, xuất PDF rõ nét; hủy lịch giải phóng ngay khung giờ khám | Đạt |
+
+#### **b) Về ứng dụng**
+
+- **Giá trị ứng dụng thực tiễn trong y tế:** Giải quyết hiệu quả tình trạng quá tải chờ đợi tại quầy tiếp đón truyền thống, giúp bệnh nhân chủ động sắp xếp thời gian đi khám, tránh đặt nhầm chuyên khoa và lưu trữ xuyên suốt hồ sơ bệnh án – đơn thuốc điện tử phục vụ các đợt tái khám lâu dài.
+- **Trải nghiệm giao diện và khả năng triển khai:** Giao diện thiết kế theo chuẩn thẩm mỹ y khoa hiện đại, bố cục rõ ràng, dễ tiếp cận với cả người bệnh lớn tuổi, tương thích đa thiết bị (*Responsive*) từ máy tính để bàn tại quầy lễ tân/buồng khám đến điện thoại di động của bệnh nhân.
+- **Tính ổn định và an toàn hệ thống:** Kiến trúc Next.js 14 Full-stack kết hợp TypeScript và Prisma ORM đảm bảo đồng bộ kiểu dữ liệu chặt chẽ, cơ sở dữ liệu chuẩn hóa `3NF` toàn vẹn tham chiếu, mật khẩu băm một chiều bằng `bcryptjs` và quản lý phiên đăng nhập an toàn qua `HTTP-Only Cookie`.
+
+### *3.4.2 Hạn chế*
+
+Bên cạnh các kết quả đã đạt được, trong phạm vi thời gian thực hiện đồ án, hệ thống vẫn còn tồn tại một số hạn chế nhất định:
+
+- Cơ sở dữ liệu hiện đang triển khai trên SQLite phục vụ tối ưu cho môi trường phát triển, kiểm thử cục bộ và quy mô phòng khám đơn lẻ; khi mở rộng lên mô hình chuỗi nhiều chi nhánh với lượng truy cập đồng thời rất lớn sẽ cần chuyển đổi sang hệ quản trị PostgreSQL hoặc MySQL Server.
+- Chức năng thanh toán phí đặt khám trực tuyến qua cổng thanh toán điện tử (VietQR, VNPay, MoMo) và gửi tin nhắn nhắc lịch tự động qua SMS Brandname / Zalo ZNS ra mạng viễn thông bên ngoài hiện mới dừng ở mức thông báo nội bộ trên hệ thống web.
+- Trợ lý ảo CareBot hiện xử lý dựa trên tập luật từ khóa triệu chứng có trọng số kết hợp truy vấn cơ sở dữ liệu nhằm đảm bảo tốc độ phản hồi tức thì và kiểm soát an toàn y khoa, chưa tích hợp mô hình ngôn ngữ lớn (LLM) hội thoại đa lượt chuyên sâu.
+
+### *3.4.3 Hướng phát triển trong tương lai*
+
+Để hệ thống ngày càng hoàn thiện và sẵn sàng đưa vào thương mại hóa thực tế tại các cơ sở y tế, đề tài định hướng phát triển trong tương lai gồm:
+
+- **Nâng cấp hạ tầng CSDL đám mây & Mở rộng đa cơ sở:** Chuyển đổi tầng lưu trữ sang PostgreSQL trên nền tảng Cloud, bổ sung quản lý đa chi nhánh phòng khám và phân quyền chi tiết tới từng vị trí nhân sự (bác sĩ, điều dưỡng, dược sĩ nhà thuốc, thu ngân).
+- **Tích hợp thanh toán không tiền mặt và thông báo đa kênh:** Kết nối mã QR thanh toán động (*VietQR / VNPay*) ngay ở bước xác nhận đặt lịch và tự động gửi phiếu hẹn, nhắc lịch uống thuốc, nhắc tái khám qua *Zalo ZNS / SMS / Email*.
+- **Nâng cấp CareBot tích hợp AI tạo sinh có kiểm soát (*RAG Medical AI*):** Kết hợp API mô hình ngôn ngữ lớn (Gemini) dựa trên kho tài liệu phác đồ chuẩn đã kiểm duyệt của phòng khám để hiểu ngữ cảnh hội thoại nhiều lượt tự nhiên hơn.
+- **Mở rộng phân hệ Cận lâm sàng & Khám từ xa (*Telemedicine*):** Cho phép đính kèm trực tiếp ảnh chụp X-quang, siêu âm, kết quả xét nghiệm máu vào bệnh án điện tử và tích hợp gọi video tư vấn tái khám trực tuyến giữa bác sĩ với bệnh nhân ở xa.
